@@ -1,0 +1,42 @@
+using System;
+using System.Text.Json.Serialization;
+using Password1.Core.Enum;
+
+namespace Password1.Models.Enums;
+
+/// <summary>
+/// The purpose of the field, indicating its role within the item.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<Purpose>))]
+public sealed record Purpose : OpenStringEnum<Purpose>
+{
+    private Purpose(string value) : base(value)
+    {
+    }
+
+    public static readonly Purpose Username = new("USERNAME");
+
+    public static readonly Purpose Password = new("PASSWORD");
+
+    public static readonly Purpose Notes = new("NOTES");
+
+    public TResult Match<TResult>(Func<TResult> onUsername,
+        Func<TResult> onPassword,
+        Func<TResult> onNotes,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == Username => onUsername(),
+            _ when this == Password => onPassword(),
+            _ when this == Notes => onNotes(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onUsername, Action onPassword, Action onNotes, Action<string> otherwise)
+    {
+        if (this == Username) onUsername();
+        else if (this == Password) onPassword();
+        else if (this == Notes) onNotes();
+        else otherwise(Value);
+    }
+}

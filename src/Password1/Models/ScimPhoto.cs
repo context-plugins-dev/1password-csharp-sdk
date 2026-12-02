@@ -1,0 +1,14 @@
+using System.Text.Json.Serialization;
+
+namespace Password1.Models;
+
+public record ScimPhoto
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("type")]
+    public string? Type { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("value")]
+    public string? Value { get; init; }
+}
