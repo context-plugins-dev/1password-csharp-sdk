@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The result status of the request.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Result>))]
-public sealed record Result : OpenStringEnum<Result>
+public sealed class Result : OpenStringEnum<Result>
 {
     private Result(string value) : base(value)
     {

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
@@ -190,7 +192,11 @@ public record Device
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The user that created the asset record
@@ -233,4 +239,86 @@ public record Device
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("locationName")]
     public string? LocationName { get; init; }
+
+    public virtual bool Equals(Device? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && Status.ValueEquals(other.Status)
+            && StatusType.ValueEquals(other.StatusType)
+            && HardwareVendor.ValueEquals(other.HardwareVendor)
+            && ModelName.ValueEquals(other.ModelName)
+            && AssetType.ValueEquals(other.AssetType)
+            && SerialNumber.ValueEquals(other.SerialNumber)
+            && Description.ValueEquals(other.Description)
+            && DeviceName.ValueEquals(other.DeviceName)
+            && AssetTag.ValueEquals(other.AssetTag)
+            && PurchasedDate.ValueEquals(other.PurchasedDate)
+            && DisposalDate.ValueEquals(other.DisposalDate)
+            && WarrantyExpirationDate.ValueEquals(other.WarrantyExpirationDate)
+            && LifespanExpirationDate.ValueEquals(other.LifespanExpirationDate)
+            && Notes.ValueEquals(other.Notes)
+            && AssignedTo.ValueEquals(other.AssignedTo)
+            && AssignedToEmail.ValueEquals(other.AssignedToEmail)
+            && NetPrice.ValueEquals(other.NetPrice)
+            && NetPriceCurrency.ValueEquals(other.NetPriceCurrency)
+            && EnrolledDtm.ValueEquals(other.EnrolledDtm)
+            && LastSyncDtm.ValueEquals(other.LastSyncDtm)
+            && Platform.ValueEquals(other.Platform)
+            && OsVersion.ValueEquals(other.OsVersion)
+            && IsEncrypted.ValueEquals(other.IsEncrypted)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedDtm.ValueEquals(other.CreatedDtm)
+            && LastModifiedBy.ValueEquals(other.LastModifiedBy)
+            && LastModifiedDtm.ValueEquals(other.LastModifiedDtm)
+            && Location.ValueEquals(other.Location)
+            && LocationName.ValueEquals(other.LocationName);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Status);
+        hash.AddValue(StatusType);
+        hash.AddValue(HardwareVendor);
+        hash.AddValue(ModelName);
+        hash.AddValue(AssetType);
+        hash.AddValue(SerialNumber);
+        hash.AddValue(Description);
+        hash.AddValue(DeviceName);
+        hash.AddValue(AssetTag);
+        hash.AddValue(PurchasedDate);
+        hash.AddValue(DisposalDate);
+        hash.AddValue(WarrantyExpirationDate);
+        hash.AddValue(LifespanExpirationDate);
+        hash.AddValue(Notes);
+        hash.AddValue(AssignedTo);
+        hash.AddValue(AssignedToEmail);
+        hash.AddValue(NetPrice);
+        hash.AddValue(NetPriceCurrency);
+        hash.AddValue(EnrolledDtm);
+        hash.AddValue(LastSyncDtm);
+        hash.AddValue(Platform);
+        hash.AddValue(OsVersion);
+        hash.AddValue(IsEncrypted);
+        hash.AddValue(CustomFields);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedDtm);
+        hash.AddValue(LastModifiedBy);
+        hash.AddValue(LastModifiedDtm);
+        hash.AddValue(Location);
+        hash.AddValue(LocationName);
+
+        return hash.ToHashCode();
+    }
 }

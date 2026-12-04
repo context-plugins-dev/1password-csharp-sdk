@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The purpose of the field, indicating its role within the item.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Purpose>))]
-public sealed record Purpose : OpenStringEnum<Purpose>
+public sealed class Purpose : OpenStringEnum<Purpose>
 {
     private Purpose(string value) : base(value)
     {

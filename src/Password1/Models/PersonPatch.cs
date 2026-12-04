@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
@@ -128,4 +129,56 @@ public record PersonPatch
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("lineManagerId")]
     public string? LineManagerId { get; init; }
+
+    public virtual bool Equals(PersonPatch? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && Email.ValueEquals(other.Email)
+            && Aliases.ValueEquals(other.Aliases)
+            && EmployeeId.ValueEquals(other.EmployeeId)
+            && EmployeeType.ValueEquals(other.EmployeeType)
+            && PersonType.ValueEquals(other.PersonType)
+            && JobTitle.ValueEquals(other.JobTitle)
+            && Location.ValueEquals(other.Location)
+            && CostCenter.ValueEquals(other.CostCenter)
+            && StartDate.ValueEquals(other.StartDate)
+            && LeavingDate.ValueEquals(other.LeavingDate)
+            && LoginName.ValueEquals(other.LoginName)
+            && TeamIds.ValueEquals(other.TeamIds)
+            && Teams.ValueEquals(other.Teams)
+            && LineManagerEmail.ValueEquals(other.LineManagerEmail)
+            && LineManagerId.ValueEquals(other.LineManagerId);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(Email);
+        hash.AddValue(Aliases);
+        hash.AddValue(EmployeeId);
+        hash.AddValue(EmployeeType);
+        hash.AddValue(PersonType);
+        hash.AddValue(JobTitle);
+        hash.AddValue(Location);
+        hash.AddValue(CostCenter);
+        hash.AddValue(StartDate);
+        hash.AddValue(LeavingDate);
+        hash.AddValue(LoginName);
+        hash.AddValue(TeamIds);
+        hash.AddValue(Teams);
+        hash.AddValue(LineManagerEmail);
+        hash.AddValue(LineManagerId);
+
+        return hash.ToHashCode();
+    }
 }

@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The category of the sign-in attempt.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Category1PasswordEventsSignInAttemptsApi>))]
-public sealed record Category1PasswordEventsSignInAttemptsApi : OpenStringEnum<Category1PasswordEventsSignInAttemptsApi>
+public sealed class Category1PasswordEventsSignInAttemptsApi : OpenStringEnum<Category1PasswordEventsSignInAttemptsApi>
 {
     private Category1PasswordEventsSignInAttemptsApi(string value) : base(value)
     {

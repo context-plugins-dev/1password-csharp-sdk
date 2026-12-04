@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 
 namespace Password1.Models;
 
@@ -53,5 +55,37 @@ public record LogEvent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("details")]
-    public object? Details { get; init; }
+    public JsonElement? Details { get; init; }
+
+    public virtual bool Equals(LogEvent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Published.ValueEquals(other.Published)
+            && EventType.ValueEquals(other.EventType)
+            && Actor.ValueEquals(other.Actor)
+            && Client.ValueEquals(other.Client)
+            && Target.ValueEquals(other.Target)
+            && Details.ValueEquals(other.Details);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Published);
+        hash.AddValue(EventType);
+        hash.AddValue(Actor);
+        hash.AddValue(Client);
+        hash.AddValue(Target);
+        hash.AddValue(Details);
+
+        return hash.ToHashCode();
+    }
 }

@@ -7,26 +7,26 @@ namespace Password1.Models.Enums;
 /// <summary>
 /// The account's status on the application
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status1>))]
-public sealed record Status1 : OpenStringEnum<Status1>
+[JsonConverter(typeof(StringEnumConverter<StatusAppAccount>))]
+public sealed class StatusAppAccount : OpenStringEnum<StatusAppAccount>
 {
-    private Status1(string value) : base(value)
+    private StatusAppAccount(string value) : base(value)
     {
     }
 
-    public static readonly Status1 Active = new("Active");
+    public static readonly StatusAppAccount Active = new("Active");
 
-    public static readonly Status1 Inactive = new("Inactive");
+    public static readonly StatusAppAccount Inactive = new("Inactive");
 
-    public static readonly Status1 NotProvisioned = new("NotProvisioned");
+    public static readonly StatusAppAccount NotProvisioned = new("NotProvisioned");
 
-    public static readonly Status1 Suspended = new("Suspended");
+    public static readonly StatusAppAccount Suspended = new("Suspended");
 
-    public static readonly Status1 Deleted = new("Deleted");
+    public static readonly StatusAppAccount Deleted = new("Deleted");
 
-    public static readonly Status1 Unknown = new("Unknown");
+    public static readonly StatusAppAccount Unknown = new("Unknown");
 
-    public static readonly Status1 WaitingToProvision = new("WaitingToProvision");
+    public static readonly StatusAppAccount WaitingToProvision = new("WaitingToProvision");
 
     public TResult Match<TResult>(Func<TResult> onActive,
         Func<TResult> onInactive,

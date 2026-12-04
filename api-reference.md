@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [Password1Client](src/Password1/Password1Client.cs)
 
 ## Accounts
@@ -732,7 +734,7 @@ try
     var response = await client.Applications.PatchApiAppsV1ById(new PatchApiAppsV1ByIdRequest
     {
         Id = "some example string",
-        Body = new AppPatch { InstanceName = "EMEA Sales", Status = Status3.Accepted },
+        Body = new AppPatch { InstanceName = "EMEA Sales", Status = StatusAppPatch.Accepted },
     });
     // TODO: Handle 'response' of type App
 }
@@ -806,7 +808,7 @@ try
 {
     var response = await client.Applications.PostApiAppsV1(new PostApiAppsV1Request
     {
-        Body = new AppPost { GlobalAppName = "Zoom", InstanceName = "Sales", Status = Status2.Managed },
+        Body = new AppPost { GlobalAppName = "Zoom", InstanceName = "Sales", Status = StatusAppPost.Managed },
     });
     // TODO: Handle 'response' of type App
 }
@@ -1112,9 +1114,9 @@ try
 }
 catch (ApiException<PostConnectTokenError> ex)
 {
-    if (ex.Error.TryGetConnectToken400Error1(out var error))
+    if (ex.Error.TryGetConnectToken400ErrorPostConnectToken(out var error))
     {
-        // TODO: Handle 'error' of type ConnectToken400Error1
+        // TODO: Handle 'error' of type ConnectToken400ErrorPostConnectToken
     }
 }
 ```
@@ -1749,7 +1751,7 @@ try
             Status = "Deployed",
             AssignedToEmail = "john.doe@example.com",
             LocationName = "London, UK",
-            CustomFields = new Dictionary<string, object>(),
+            CustomFields = new Dictionary<string, JsonElement>(),
         },
     });
     // TODO: Handle 'response' of type Device

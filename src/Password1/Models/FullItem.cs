@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Core.Models;
 using Password1.Models.Enums;
 
@@ -111,4 +112,52 @@ public record FullItem
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FullItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Title.ValueEquals(other.Title)
+            && Vault.ValueEquals(other.Vault)
+            && Category.ValueEquals(other.Category)
+            && Urls.ValueEquals(other.Urls)
+            && Favorite.ValueEquals(other.Favorite)
+            && Tags.ValueEquals(other.Tags)
+            && Version.ValueEquals(other.Version)
+            && State.ValueEquals(other.State)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && LastEditedBy.ValueEquals(other.LastEditedBy)
+            && Fields.ValueEquals(other.Fields)
+            && Sections.ValueEquals(other.Sections)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Title);
+        hash.AddValue(Vault);
+        hash.AddValue(Category);
+        hash.AddValue(Urls);
+        hash.AddValue(Favorite);
+        hash.AddValue(Tags);
+        hash.AddValue(Version);
+        hash.AddValue(State);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(LastEditedBy);
+        hash.AddValue(Fields);
+        hash.AddValue(Sections);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

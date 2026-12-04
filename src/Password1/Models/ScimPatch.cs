@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 
 namespace Password1.Models;
 
@@ -33,4 +35,32 @@ public record ScimPatch
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("meta")]
     public ScimResourceTypeMetadata? Meta { get; init; }
+
+    public virtual bool Equals(ScimPatch? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Schemas.ValueEquals(other.Schemas)
+            && Operations.ValueEquals(other.Operations)
+            && Id.ValueEquals(other.Id)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && Meta.ValueEquals(other.Meta);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Schemas);
+        hash.AddValue(Operations);
+        hash.AddValue(Id);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Meta);
+
+        return hash.ToHashCode();
+    }
 }

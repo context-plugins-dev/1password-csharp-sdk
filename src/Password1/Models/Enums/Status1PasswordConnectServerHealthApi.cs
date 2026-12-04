@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The status of the dependency.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status1PasswordConnectServerHealthApi>))]
-public sealed record Status1PasswordConnectServerHealthApi : OpenStringEnum<Status1PasswordConnectServerHealthApi>
+public sealed class Status1PasswordConnectServerHealthApi : OpenStringEnum<Status1PasswordConnectServerHealthApi>
 {
     private Status1PasswordConnectServerHealthApi(string value) : base(value)
     {

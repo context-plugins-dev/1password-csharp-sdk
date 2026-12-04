@@ -35,7 +35,7 @@ public sealed class Workflows
     /// List workflows
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WorkflowPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiWorkflowsV1Error"/> when the server returns an error response.</exception>
@@ -75,7 +75,7 @@ public sealed class Workflows
     /// Get a workflow
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WorkflowPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiWorkflowsV1ByWorkflowIdError"/> when the server returns an error response.</exception>
@@ -106,7 +106,7 @@ public sealed class Workflows
     /// List workflow runs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WorkflowRunPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiWorkflowsV1ByWorkflowIdRunsError"/> when the server returns an error response.</exception>
@@ -156,7 +156,7 @@ public sealed class Workflows
     /// Get a workflow run
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WorkflowRunPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiWorkflowsV1ByWorkflowIdRunsByRunIdError"/> when the server returns an error response.</exception>
@@ -190,7 +190,7 @@ public sealed class Workflows
     /// Fire a signal
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostApiWorkflowsV1ByWorkflowIdRunsByRunIdFiredSignalsByActivityIdBySignalNameError"/> when the server returns an error response.</exception>

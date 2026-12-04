@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The current status of the partner billing account.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status>))]
-public sealed record Status : OpenStringEnum<Status>
+public sealed class Status : OpenStringEnum<Status>
 {
     private Status(string value) : base(value)
     {

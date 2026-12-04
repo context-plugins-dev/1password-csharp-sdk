@@ -19,6 +19,7 @@ public class Server
         _options.Default1PasswordConnectServerActivityApi.Resolve(_environment, path);
     internal UrlTemplate DefaultSaaSManagerApplicationsApi(string path) =>
         _options.DefaultSaaSManagerApplicationsApi.Resolve(_environment, path);
+    internal UrlTemplate Secondary(string path) => _options.Secondary.Resolve(_environment, path);
     internal UrlTemplate Default1PasswordEventsAuditEventsApi(string path) =>
         _options.Default1PasswordEventsAuditEventsApi.Resolve(_environment, path);
 }

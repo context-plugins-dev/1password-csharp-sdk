@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<PersonStatus>))]
-public sealed record PersonStatus : OpenStringEnum<PersonStatus>
+public sealed class PersonStatus : OpenStringEnum<PersonStatus>
 {
     private PersonStatus(string value) : base(value)
     {

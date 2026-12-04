@@ -7,26 +7,26 @@ namespace Password1.Models.Enums;
 /// <summary>
 /// The step's status.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status1SaaSManagerWorkflowsApi>))]
-public sealed record Status1SaaSManagerWorkflowsApi : OpenStringEnum<Status1SaaSManagerWorkflowsApi>
+[JsonConverter(typeof(StringEnumConverter<StatusWorkflowRunStep>))]
+public sealed class StatusWorkflowRunStep : OpenStringEnum<StatusWorkflowRunStep>
 {
-    private Status1SaaSManagerWorkflowsApi(string value) : base(value)
+    private StatusWorkflowRunStep(string value) : base(value)
     {
     }
 
-    public static readonly Status1SaaSManagerWorkflowsApi NotStarted = new("NotStarted");
+    public static readonly StatusWorkflowRunStep NotStarted = new("NotStarted");
 
-    public static readonly Status1SaaSManagerWorkflowsApi InProgress = new("InProgress");
+    public static readonly StatusWorkflowRunStep InProgress = new("InProgress");
 
-    public static readonly Status1SaaSManagerWorkflowsApi Waiting = new("Waiting");
+    public static readonly StatusWorkflowRunStep Waiting = new("Waiting");
 
-    public static readonly Status1SaaSManagerWorkflowsApi Failed = new("Failed");
+    public static readonly StatusWorkflowRunStep Failed = new("Failed");
 
-    public static readonly Status1SaaSManagerWorkflowsApi Completed = new("Completed");
+    public static readonly StatusWorkflowRunStep Completed = new("Completed");
 
-    public static readonly Status1SaaSManagerWorkflowsApi Skipped = new("Skipped");
+    public static readonly StatusWorkflowRunStep Skipped = new("Skipped");
 
-    public static readonly Status1SaaSManagerWorkflowsApi SkippedWithError = new("SkippedWithError");
+    public static readonly StatusWorkflowRunStep SkippedWithError = new("SkippedWithError");
 
     public TResult Match<TResult>(Func<TResult> onNotStarted,
         Func<TResult> onInProgress,

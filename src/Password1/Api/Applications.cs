@@ -35,7 +35,7 @@ public sealed class Applications
     /// List applications
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CustomerAppPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAppsV1Error"/> when the server returns an error response.</exception>
@@ -74,7 +74,7 @@ public sealed class Applications
     /// Get an application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="App"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAppsV1ByAppIdError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class Applications
     /// List application accounts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CustomerAppUserPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAppsV1ByAppIdUsersError"/> when the server returns an error response.</exception>
@@ -141,7 +141,7 @@ public sealed class Applications
     /// <summary>
     /// Get application categories
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="HierarchicalTag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAppsV1CategoriesError"/> when the server returns an error response.</exception>
@@ -170,7 +170,7 @@ public sealed class Applications
     /// List application custom fields
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CustomerAppFieldPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAppsV1CustomfieldsError"/> when the server returns an error response.</exception>
@@ -209,7 +209,7 @@ public sealed class Applications
     /// Update selected details of an application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="App"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchApiAppsV1ByIdError"/> when the server returns an error response.</exception>
@@ -241,7 +241,7 @@ public sealed class Applications
     /// Create an application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="App"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostApiAppsV1Error"/> when the server returns an error response.</exception>

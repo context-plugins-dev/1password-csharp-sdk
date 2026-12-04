@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 
 namespace Password1.Models;
 
@@ -169,4 +171,70 @@ public record ScimUser
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("meta")]
     public ScimUserMetadata? Meta { get; init; }
+
+    public virtual bool Equals(ScimUser? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Schemas.ValueEquals(other.Schemas)
+            && UserName.ValueEquals(other.UserName)
+            && Name.ValueEquals(other.Name)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && NickName.ValueEquals(other.NickName)
+            && ProfileUrl.ValueEquals(other.ProfileUrl)
+            && Title.ValueEquals(other.Title)
+            && UserType.ValueEquals(other.UserType)
+            && PreferredLanguage.ValueEquals(other.PreferredLanguage)
+            && Locale.ValueEquals(other.Locale)
+            && Timezone.ValueEquals(other.Timezone)
+            && Active.ValueEquals(other.Active)
+            && Password.ValueEquals(other.Password)
+            && Emails.ValueEquals(other.Emails)
+            && PhoneNumbers.ValueEquals(other.PhoneNumbers)
+            && Photos.ValueEquals(other.Photos)
+            && Addresses.ValueEquals(other.Addresses)
+            && Groups.ValueEquals(other.Groups)
+            && Entitlements.ValueEquals(other.Entitlements)
+            && Roles.ValueEquals(other.Roles)
+            && X509Certificates.ValueEquals(other.X509Certificates)
+            && Id.ValueEquals(other.Id)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && Meta.ValueEquals(other.Meta);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Schemas);
+        hash.AddValue(UserName);
+        hash.AddValue(Name);
+        hash.AddValue(DisplayName);
+        hash.AddValue(NickName);
+        hash.AddValue(ProfileUrl);
+        hash.AddValue(Title);
+        hash.AddValue(UserType);
+        hash.AddValue(PreferredLanguage);
+        hash.AddValue(Locale);
+        hash.AddValue(Timezone);
+        hash.AddValue(Active);
+        hash.AddValue(Password);
+        hash.AddValue(Emails);
+        hash.AddValue(PhoneNumbers);
+        hash.AddValue(Photos);
+        hash.AddValue(Addresses);
+        hash.AddValue(Groups);
+        hash.AddValue(Entitlements);
+        hash.AddValue(Roles);
+        hash.AddValue(X509Certificates);
+        hash.AddValue(Id);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Meta);
+
+        return hash.ToHashCode();
+    }
 }

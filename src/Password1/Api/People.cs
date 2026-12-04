@@ -35,7 +35,7 @@ public sealed class People
     /// List people
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PersonPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiPeopleV1Error"/> when the server returns an error response.</exception>
@@ -74,7 +74,7 @@ public sealed class People
     /// Get a person
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Person"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiPeopleV1ByIdError"/> when the server returns an error response.</exception>
@@ -105,7 +105,7 @@ public sealed class People
     /// List a person's applications
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PersonAppPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiPeopleV1ByIdAppsError"/> when the server returns an error response.</exception>
@@ -144,7 +144,7 @@ public sealed class People
     /// Update selected details of a person
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Person"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchApiPeopleV1ByIdError"/> when the server returns an error response.</exception>
@@ -176,7 +176,7 @@ public sealed class People
     /// Create or replace a person
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Person"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutApiPeopleV1ByIdError"/> when the server returns an error response.</exception>

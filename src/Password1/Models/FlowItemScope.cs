@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 
 namespace Password1.Models;
 
@@ -59,5 +62,43 @@ public record FlowItemScope
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("variables")]
-    public IReadOnlyDictionary<string, object>? Variables { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Variables
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
+
+    public virtual bool Equals(FlowItemScope? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Person.ValueEquals(other.Person)
+            && People.ValueEquals(other.People)
+            && App.ValueEquals(other.App)
+            && Apps.ValueEquals(other.Apps)
+            && AppUser.ValueEquals(other.AppUser)
+            && AppUsers.ValueEquals(other.AppUsers)
+            && Task.ValueEquals(other.Task)
+            && Variables.ValueEquals(other.Variables);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Person);
+        hash.AddValue(People);
+        hash.AddValue(App);
+        hash.AddValue(Apps);
+        hash.AddValue(AppUser);
+        hash.AddValue(AppUsers);
+        hash.AddValue(Task);
+        hash.AddValue(Variables);
+
+        return hash.ToHashCode();
+    }
 }

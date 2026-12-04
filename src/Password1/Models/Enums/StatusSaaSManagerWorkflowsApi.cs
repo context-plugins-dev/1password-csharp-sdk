@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The run's status.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusSaaSManagerWorkflowsApi>))]
-public sealed record StatusSaaSManagerWorkflowsApi : OpenStringEnum<StatusSaaSManagerWorkflowsApi>
+public sealed class StatusSaaSManagerWorkflowsApi : OpenStringEnum<StatusSaaSManagerWorkflowsApi>
 {
     private StatusSaaSManagerWorkflowsApi(string value) : base(value)
     {

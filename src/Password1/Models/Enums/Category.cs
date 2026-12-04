@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The category of the item.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Category>))]
-public sealed record Category : OpenStringEnum<Category>
+public sealed class Category : OpenStringEnum<Category>
 {
     private Category(string value) : base(value)
     {

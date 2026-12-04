@@ -1,18 +1,24 @@
 using System;
 using System.Net.Http;
+using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
 namespace Password1;
 
 public static class ServiceCollectionExtensions
 {
+    public const string HttpClientName = nameof(Password1Client);
+
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddPassword1Client(Action<Password1ClientOptions>? configure = null)
+        public IHttpClientBuilder AddPassword1Client(Action<Password1ClientOptions>? configure = null)
         {
-            services.AddHttpClient();
-            services.AddSingleton(sp =>
+            var httpClientBuilder = services.AddHttpClient(HttpClientName)
+                .ConfigureHttpClient(static httpClient => httpClient.Timeout = Timeout.InfiniteTimeSpan)
+                .SetHandlerLifetime(Timeout.InfiniteTimeSpan);
+            services.TryAddSingleton(sp =>
             {
                 var options = new Password1ClientOptions
                 {
@@ -24,11 +30,10 @@ public static class ServiceCollectionExtensions
                     {
                         LoggerFactory = options.Logging.LoggerFactory ?? sp.GetService<ILoggerFactory>()
                     };
-                var httpClientFactory = sp.GetRequiredService<IHttpClientFactory>();
-                var httpClient = httpClientFactory.CreateClient();
+                var httpClient = sp.GetRequiredService<IHttpClientFactory>().CreateClient(HttpClientName);
                 return new Password1Client(httpClient, options);
             });
-            return services;
+            return httpClientBuilder;
         }
     }
 }

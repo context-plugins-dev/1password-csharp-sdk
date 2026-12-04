@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The type of sign-in method used.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Type1PasswordEventsSignInAttemptsApi>))]
-public sealed record Type1PasswordEventsSignInAttemptsApi : OpenStringEnum<Type1PasswordEventsSignInAttemptsApi>
+public sealed class Type1PasswordEventsSignInAttemptsApi : OpenStringEnum<Type1PasswordEventsSignInAttemptsApi>
 {
     private Type1PasswordEventsSignInAttemptsApi(string value) : base(value)
     {

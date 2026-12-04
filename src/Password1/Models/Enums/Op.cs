@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The operation to perform.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Op>))]
-public sealed record Op : OpenStringEnum<Op>
+public sealed class Op : OpenStringEnum<Op>
 {
     private Op(string value) : base(value)
     {

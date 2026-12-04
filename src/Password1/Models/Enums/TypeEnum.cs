@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The type of the field.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
-public sealed record TypeEnum : OpenStringEnum<TypeEnum>
+public sealed class TypeEnum : OpenStringEnum<TypeEnum>
 {
     private TypeEnum(string value) : base(value)
     {

@@ -33,7 +33,7 @@ public sealed class ItemUsages
     /// 1Password List Item Usages
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ItemUsageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListItemUsagesV2Error"/> when the server returns an error response.</exception>

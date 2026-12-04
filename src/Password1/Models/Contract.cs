@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
@@ -149,4 +150,62 @@ public record Contract
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("lastModifiedDtm")]
     public DateTimeOffset? LastModifiedDtm { get; init; }
+
+    public virtual bool Equals(Contract? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && Ref.ValueEquals(other.Ref)
+            && Type.ValueEquals(other.Type)
+            && VendorName.ValueEquals(other.VendorName)
+            && StartDate.ValueEquals(other.StartDate)
+            && AgreementDate.ValueEquals(other.AgreementDate)
+            && RenewalDate.ValueEquals(other.RenewalDate)
+            && IsRolling.ValueEquals(other.IsRolling)
+            && TerminationNoticeDays.ValueEquals(other.TerminationNoticeDays)
+            && IsAutomaticRenewal.ValueEquals(other.IsAutomaticRenewal)
+            && Notes.ValueEquals(other.Notes)
+            && PaymentMethod.ValueEquals(other.PaymentMethod)
+            && BusinessOwnerEmail.ValueEquals(other.BusinessOwnerEmail)
+            && LineItems.ValueEquals(other.LineItems)
+            && Documents.ValueEquals(other.Documents)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedDtm.ValueEquals(other.CreatedDtm)
+            && LastModifiedBy.ValueEquals(other.LastModifiedBy)
+            && LastModifiedDtm.ValueEquals(other.LastModifiedDtm);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Ref);
+        hash.AddValue(Type);
+        hash.AddValue(VendorName);
+        hash.AddValue(StartDate);
+        hash.AddValue(AgreementDate);
+        hash.AddValue(RenewalDate);
+        hash.AddValue(IsRolling);
+        hash.AddValue(TerminationNoticeDays);
+        hash.AddValue(IsAutomaticRenewal);
+        hash.AddValue(Notes);
+        hash.AddValue(PaymentMethod);
+        hash.AddValue(BusinessOwnerEmail);
+        hash.AddValue(LineItems);
+        hash.AddValue(Documents);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedDtm);
+        hash.AddValue(LastModifiedBy);
+        hash.AddValue(LastModifiedDtm);
+
+        return hash.ToHashCode();
+    }
 }

@@ -7,16 +7,16 @@ namespace Password1.Models.Enums;
 /// <summary>
 /// The 1Password account type. I for individual, F for family.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<AccountType1>))]
-public sealed record AccountType1 : OpenStringEnum<AccountType1>
+[JsonConverter(typeof(StringEnumConverter<AccountTypeAccount>))]
+public sealed class AccountTypeAccount : OpenStringEnum<AccountTypeAccount>
 {
-    private AccountType1(string value) : base(value)
+    private AccountTypeAccount(string value) : base(value)
     {
     }
 
-    public static readonly AccountType1 I = new("I");
+    public static readonly AccountTypeAccount I = new("I");
 
-    public static readonly AccountType1 F = new("F");
+    public static readonly AccountTypeAccount F = new("F");
 
     public TResult Match<TResult>(Func<TResult> onI, Func<TResult> onF, Func<string, TResult> otherwise) =>
         this switch

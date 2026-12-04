@@ -35,7 +35,7 @@ public sealed class Scim
     /// Delete a user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteApiScimV2UsersByUserIdError"/> when the server returns an error response.</exception>
@@ -66,7 +66,7 @@ public sealed class Scim
     /// List resource types
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimResourceTypeScimListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class Scim
     /// <summary>
     /// Get the User resource type
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimResourceType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -120,7 +120,7 @@ public sealed class Scim
     /// List users
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimUserScimListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiScimV2UsersError"/> when the server returns an error response.</exception>
@@ -158,7 +158,7 @@ public sealed class Scim
     /// Get a user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimUser"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiScimV2UsersByUserIdError"/> when the server returns an error response.</exception>
@@ -185,7 +185,7 @@ public sealed class Scim
     /// Update a user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimUser"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchApiScimV2UsersByUserIdError"/> when the server returns an error response.</exception>
@@ -219,7 +219,7 @@ public sealed class Scim
     /// Create a user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimUser"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostApiScimV2UsersError"/> when the server returns an error response.</exception>
@@ -252,7 +252,7 @@ public sealed class Scim
     /// Replace a user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScimUser"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutApiScimV2UsersByUserIdError"/> when the server returns an error response.</exception>

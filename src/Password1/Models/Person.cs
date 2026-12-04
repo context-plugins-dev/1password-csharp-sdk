@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
@@ -183,7 +184,11 @@ public record Person
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, PersonCustomFieldValue>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, PersonCustomFieldValue>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// (ISO format) Date that the person joined the organization. Passing null clears the date.
@@ -226,4 +231,84 @@ public record Person
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("lastModifiedDtm")]
     public DateTimeOffset? LastModifiedDtm { get; init; }
+
+    public virtual bool Equals(Person? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && EmployeeType.ValueEquals(other.EmployeeType)
+            && PersonType.ValueEquals(other.PersonType)
+            && Aliases.ValueEquals(other.Aliases)
+            && UserName.ValueEquals(other.UserName)
+            && FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && Email.ValueEquals(other.Email)
+            && JobTitle.ValueEquals(other.JobTitle)
+            && LocationId.ValueEquals(other.LocationId)
+            && Location.ValueEquals(other.Location)
+            && LocationCountryCode.ValueEquals(other.LocationCountryCode)
+            && LocationTimezone.ValueEquals(other.LocationTimezone)
+            && CostCenterId.ValueEquals(other.CostCenterId)
+            && CostCenter.ValueEquals(other.CostCenter)
+            && OrganizationalUnit.ValueEquals(other.OrganizationalUnit)
+            && LoginName.ValueEquals(other.LoginName)
+            && Timezone.ValueEquals(other.Timezone)
+            && EmployeeId.ValueEquals(other.EmployeeId)
+            && PhoneNumber.ValueEquals(other.PhoneNumber)
+            && Status.ValueEquals(other.Status)
+            && PersonalAddress.ValueEquals(other.PersonalAddress)
+            && LineManager.ValueEquals(other.LineManager)
+            && Teams.ValueEquals(other.Teams)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && StartDate.ValueEquals(other.StartDate)
+            && LeavingDate.ValueEquals(other.LeavingDate)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedDtm.ValueEquals(other.CreatedDtm)
+            && LastModifiedBy.ValueEquals(other.LastModifiedBy)
+            && LastModifiedDtm.ValueEquals(other.LastModifiedDtm);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(EmployeeType);
+        hash.AddValue(PersonType);
+        hash.AddValue(Aliases);
+        hash.AddValue(UserName);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(Email);
+        hash.AddValue(JobTitle);
+        hash.AddValue(LocationId);
+        hash.AddValue(Location);
+        hash.AddValue(LocationCountryCode);
+        hash.AddValue(LocationTimezone);
+        hash.AddValue(CostCenterId);
+        hash.AddValue(CostCenter);
+        hash.AddValue(OrganizationalUnit);
+        hash.AddValue(LoginName);
+        hash.AddValue(Timezone);
+        hash.AddValue(EmployeeId);
+        hash.AddValue(PhoneNumber);
+        hash.AddValue(Status);
+        hash.AddValue(PersonalAddress);
+        hash.AddValue(LineManager);
+        hash.AddValue(Teams);
+        hash.AddValue(CustomFields);
+        hash.AddValue(StartDate);
+        hash.AddValue(LeavingDate);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedDtm);
+        hash.AddValue(LastModifiedBy);
+        hash.AddValue(LastModifiedDtm);
+
+        return hash.ToHashCode();
+    }
 }

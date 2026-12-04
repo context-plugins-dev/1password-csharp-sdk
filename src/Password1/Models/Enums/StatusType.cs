@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The base status the device's status maps to. Custom statuses always map to one of these.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusType>))]
-public sealed record StatusType : OpenStringEnum<StatusType>
+public sealed class StatusType : OpenStringEnum<StatusType>
 {
     private StatusType(string value) : base(value)
     {

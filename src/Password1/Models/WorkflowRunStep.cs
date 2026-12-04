@@ -31,7 +31,7 @@ public record WorkflowRunStep
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1SaaSManagerWorkflowsApi? Status { get; init; }
+    public StatusWorkflowRunStep? Status { get; init; }
 
     /// <summary>
     /// Present when the step has completed; details of the result.

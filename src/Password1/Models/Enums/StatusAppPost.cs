@@ -7,26 +7,26 @@ namespace Password1.Models.Enums;
 /// <summary>
 /// The application's status. Defaults to New.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status2>))]
-public sealed record Status2 : OpenStringEnum<Status2>
+[JsonConverter(typeof(StringEnumConverter<StatusAppPost>))]
+public sealed class StatusAppPost : OpenStringEnum<StatusAppPost>
 {
-    private Status2(string value) : base(value)
+    private StatusAppPost(string value) : base(value)
     {
     }
 
-    public static readonly Status2 New = new("New");
+    public static readonly StatusAppPost New = new("New");
 
-    public static readonly Status2 InReview = new("InReview");
+    public static readonly StatusAppPost InReview = new("InReview");
 
-    public static readonly Status2 Managed = new("Managed");
+    public static readonly StatusAppPost Managed = new("Managed");
 
-    public static readonly Status2 Accepted = new("Accepted");
+    public static readonly StatusAppPost Accepted = new("Accepted");
 
-    public static readonly Status2 Ignored = new("Ignored");
+    public static readonly StatusAppPost Ignored = new("Ignored");
 
-    public static readonly Status2 PlanToClose = new("PlanToClose");
+    public static readonly StatusAppPost PlanToClose = new("PlanToClose");
 
-    public static readonly Status2 Closed = new("Closed");
+    public static readonly StatusAppPost Closed = new("Closed");
 
     public TResult Match<TResult>(Func<TResult> onNew,
         Func<TResult> onInReview,

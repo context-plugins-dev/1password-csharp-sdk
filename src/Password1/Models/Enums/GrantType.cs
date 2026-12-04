@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The OAuth 2.0 grant type.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<GrantType>))]
-public sealed record GrantType : OpenStringEnum<GrantType>
+public sealed class GrantType : OpenStringEnum<GrantType>
 {
     private GrantType(string value) : base(value)
     {

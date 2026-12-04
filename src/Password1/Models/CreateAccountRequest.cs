@@ -17,19 +17,31 @@ public record CreateAccountRequest
     [JsonPropertyName("account_uid")]
     [MaxLength(200)]
     [RegularExpression("^[A-Za-z0-9.\\-]+$")]
-    public required string AccountUid { get; init; }
+    public required string AccountUid
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The 1Password account type for the customer. Individual (I) or Family (F). Team and business accounts are not supported.
     /// </summary>
     [JsonPropertyName("account_type")]
-    public required AccountType AccountType { get; init; }
+    public required AccountType AccountType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The domain the customer can use for their new or existing 1Password account.
     /// </summary>
     [JsonPropertyName("domain")]
-    public required string Domain { get; init; }
+    public required string Domain
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The optional date and time to remove the customer's account from the partner billing service. ISO 8601 format.

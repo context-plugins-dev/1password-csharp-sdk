@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The state of the item.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<State>))]
-public sealed record State : OpenStringEnum<State>
+public sealed class State : OpenStringEnum<State>
 {
     private State(string value) : base(value)
     {

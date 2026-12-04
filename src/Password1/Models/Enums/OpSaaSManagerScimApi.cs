@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The patch operation.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<OpSaaSManagerScimApi>))]
-public sealed record OpSaaSManagerScimApi : OpenStringEnum<OpSaaSManagerScimApi>
+public sealed class OpSaaSManagerScimApi : OpenStringEnum<OpSaaSManagerScimApi>
 {
     private OpSaaSManagerScimApi(string value) : base(value)
     {

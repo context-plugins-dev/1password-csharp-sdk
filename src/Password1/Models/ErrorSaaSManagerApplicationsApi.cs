@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 
 namespace Password1.Models;
 
@@ -41,7 +44,11 @@ public record ErrorSaaSManagerApplicationsApi
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("errors")]
-    public IReadOnlyDictionary<string, object>? Errors { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Errors
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// A trace identifier for correlating the error with SaaS Manager support.
@@ -49,4 +56,34 @@ public record ErrorSaaSManagerApplicationsApi
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("traceId")]
     public string? TraceId { get; init; }
+
+    public virtual bool Equals(ErrorSaaSManagerApplicationsApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && Title.ValueEquals(other.Title)
+            && Status.ValueEquals(other.Status)
+            && Detail.ValueEquals(other.Detail)
+            && Errors.ValueEquals(other.Errors)
+            && TraceId.ValueEquals(other.TraceId);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(Title);
+        hash.AddValue(Status);
+        hash.AddValue(Detail);
+        hash.AddValue(Errors);
+        hash.AddValue(TraceId);
+
+        return hash.ToHashCode();
+    }
 }

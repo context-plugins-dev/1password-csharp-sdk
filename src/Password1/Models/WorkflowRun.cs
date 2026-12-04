@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
@@ -83,4 +84,44 @@ public record WorkflowRun
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("steps")]
     public IReadOnlyList<WorkflowRunStep>? Steps { get; init; }
+
+    public virtual bool Equals(WorkflowRun? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Status.ValueEquals(other.Status)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedDtm.ValueEquals(other.CreatedDtm)
+            && Deleted.ValueEquals(other.Deleted)
+            && LastModifiedDtm.ValueEquals(other.LastModifiedDtm)
+            && Context.ValueEquals(other.Context)
+            && WaitingUntilDtm.ValueEquals(other.WaitingUntilDtm)
+            && Trigger.ValueEquals(other.Trigger)
+            && Steps.ValueEquals(other.Steps);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Status);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedDtm);
+        hash.AddValue(Deleted);
+        hash.AddValue(LastModifiedDtm);
+        hash.AddValue(Context);
+        hash.AddValue(WaitingUntilDtm);
+        hash.AddValue(Trigger);
+        hash.AddValue(Steps);
+
+        return hash.ToHashCode();
+    }
 }

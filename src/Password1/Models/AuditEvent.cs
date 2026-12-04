@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Core.Models;
 
 namespace Password1.Models;
@@ -63,7 +66,11 @@ public record AuditEvent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("object_details")]
-    public object? ObjectDetails { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? ObjectDetails
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// An auxiliary identifier providing additional context.
@@ -84,7 +91,11 @@ public record AuditEvent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("aux_details")]
-    public object? AuxDetails { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? AuxDetails
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// Additional auxiliary information about the event.
@@ -109,4 +120,52 @@ public record AuditEvent
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(AuditEvent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uuid.ValueEquals(other.Uuid)
+            && Timestamp.ValueEquals(other.Timestamp)
+            && ActorUuid.ValueEquals(other.ActorUuid)
+            && ActorDetails.ValueEquals(other.ActorDetails)
+            && Action.ValueEquals(other.Action)
+            && ObjectType.ValueEquals(other.ObjectType)
+            && ObjectUuid.ValueEquals(other.ObjectUuid)
+            && ObjectDetails.ValueEquals(other.ObjectDetails)
+            && AuxId.ValueEquals(other.AuxId)
+            && AuxUuid.ValueEquals(other.AuxUuid)
+            && AuxDetails.ValueEquals(other.AuxDetails)
+            && AuxInfo.ValueEquals(other.AuxInfo)
+            && Session.ValueEquals(other.Session)
+            && Location.ValueEquals(other.Location)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uuid);
+        hash.AddValue(Timestamp);
+        hash.AddValue(ActorUuid);
+        hash.AddValue(ActorDetails);
+        hash.AddValue(Action);
+        hash.AddValue(ObjectType);
+        hash.AddValue(ObjectUuid);
+        hash.AddValue(ObjectDetails);
+        hash.AddValue(AuxId);
+        hash.AddValue(AuxUuid);
+        hash.AddValue(AuxDetails);
+        hash.AddValue(AuxInfo);
+        hash.AddValue(Session);
+        hash.AddValue(Location);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

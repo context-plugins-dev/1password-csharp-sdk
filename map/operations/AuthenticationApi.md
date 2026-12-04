@@ -27,7 +27,7 @@ Accessor: `client.AuthenticationApi` · Source: `src/Password1/Api/Authenticatio
   - required: `GrantType`
 - **Returns**: `TokenResponse`
 - **Error**: `ApiException<PostConnectTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetConnectToken400Error1([NotNullWhen(true)] out ConnectToken400Error1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetConnectToken400ErrorPostConnectToken([NotNullWhen(true)] out ConnectToken400ErrorPostConnectToken? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -35,5 +35,5 @@ Accessor: `client.AuthenticationApi` · Source: `src/Password1/Api/Authenticatio
 | `GrantType` | `src/Password1/Models/Enums/GrantType.cs` |
 | `TokenResponse` | `src/Password1/Models/TokenResponse.cs` |
 | `PostConnectTokenError` | `src/Password1/Errors/PostConnectTokenError.cs` |
-| `ConnectToken400Error1` | `src/Password1/Models/ConnectToken400Error1.cs` |
+| `ConnectToken400ErrorPostConnectToken` | `src/Password1/Models/ConnectToken400ErrorPostConnectToken.cs` |
 

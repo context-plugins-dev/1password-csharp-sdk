@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CustomerAppFieldType>))]
-public sealed record CustomerAppFieldType : OpenStringEnum<CustomerAppFieldType>
+public sealed class CustomerAppFieldType : OpenStringEnum<CustomerAppFieldType>
 {
     private CustomerAppFieldType(string value) : base(value)
     {

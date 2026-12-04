@@ -33,7 +33,7 @@ public sealed class Activity
     /// 1Password List API Activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ApiRequestModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListActivityError"/> when the server returns an error response.</exception>

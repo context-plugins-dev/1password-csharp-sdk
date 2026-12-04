@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The type of the vault.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Type1PasswordConnectServerVaultsApi>))]
-public sealed record Type1PasswordConnectServerVaultsApi : OpenStringEnum<Type1PasswordConnectServerVaultsApi>
+public sealed class Type1PasswordConnectServerVaultsApi : OpenStringEnum<Type1PasswordConnectServerVaultsApi>
 {
     private Type1PasswordConnectServerVaultsApi(string value) : base(value)
     {

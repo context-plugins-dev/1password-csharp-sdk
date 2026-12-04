@@ -33,7 +33,7 @@ public sealed class Accounts
     /// 1Password Create a Partner Billing Account
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Account"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreatePartnerAccountError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Accounts
     /// 1Password Delete a Partner Billing Account
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeletePartnerAccountError"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class Accounts
     /// 1Password Get Partner Billing Account Details
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Account"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPartnerAccountError"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class Accounts
     /// 1Password Update a Partner Billing Account
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Account"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdatePartnerAccountError"/> when the server returns an error response.</exception>

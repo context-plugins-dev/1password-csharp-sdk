@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<DeviceCustomFieldType>))]
-public sealed record DeviceCustomFieldType : OpenStringEnum<DeviceCustomFieldType>
+public sealed class DeviceCustomFieldType : OpenStringEnum<DeviceCustomFieldType>
 {
     private DeviceCustomFieldType(string value) : base(value)
     {

@@ -7,26 +7,26 @@ namespace Password1.Models.Enums;
 /// <summary>
 /// The application's status, e.g. New, InReview, Managed, Accepted, Ignored, PlanToClose, Closed
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status3>))]
-public sealed record Status3 : OpenStringEnum<Status3>
+[JsonConverter(typeof(StringEnumConverter<StatusAppPatch>))]
+public sealed class StatusAppPatch : OpenStringEnum<StatusAppPatch>
 {
-    private Status3(string value) : base(value)
+    private StatusAppPatch(string value) : base(value)
     {
     }
 
-    public static readonly Status3 New = new("New");
+    public static readonly StatusAppPatch New = new("New");
 
-    public static readonly Status3 InReview = new("InReview");
+    public static readonly StatusAppPatch InReview = new("InReview");
 
-    public static readonly Status3 Managed = new("Managed");
+    public static readonly StatusAppPatch Managed = new("Managed");
 
-    public static readonly Status3 Accepted = new("Accepted");
+    public static readonly StatusAppPatch Accepted = new("Accepted");
 
-    public static readonly Status3 Ignored = new("Ignored");
+    public static readonly StatusAppPatch Ignored = new("Ignored");
 
-    public static readonly Status3 PlanToClose = new("PlanToClose");
+    public static readonly StatusAppPatch PlanToClose = new("PlanToClose");
 
-    public static readonly Status3 Closed = new("Closed");
+    public static readonly StatusAppPatch Closed = new("Closed");
 
     public TResult Match<TResult>(Func<TResult> onNew,
         Func<TResult> onInReview,

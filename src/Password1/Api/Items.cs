@@ -34,7 +34,7 @@ public sealed class Items
     /// 1Password Create a New Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateItemError"/> when the server returns an error response.</exception>
@@ -61,7 +61,7 @@ public sealed class Items
     /// 1Password Delete an Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteItemError"/> when the server returns an error response.</exception>
@@ -88,7 +88,7 @@ public sealed class Items
     /// 1Password Get Item Details
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetItemByIdError"/> when the server returns an error response.</exception>
@@ -115,7 +115,7 @@ public sealed class Items
     /// 1Password List Items in a Vault
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Item1PasswordConnectServerItemsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListItemsError"/> when the server returns an error response.</exception>
@@ -142,7 +142,7 @@ public sealed class Items
     /// 1Password Update an Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchItemError"/> when the server returns an error response.</exception>
@@ -169,7 +169,7 @@ public sealed class Items
     /// 1Password Replace an Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReplaceItemError"/> when the server returns an error response.</exception>

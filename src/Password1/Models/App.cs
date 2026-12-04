@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Password1.Core.Extensions;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
@@ -71,7 +73,11 @@ public record App
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The user that created the application record
@@ -156,4 +162,64 @@ public record App
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("links")]
     public AppLinks? Links { get; init; }
+
+    public virtual bool Equals(App? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && InstanceName.ValueEquals(other.InstanceName)
+            && Status.ValueEquals(other.Status)
+            && RiskLevel.ValueEquals(other.RiskLevel)
+            && Vendor.ValueEquals(other.Vendor)
+            && Licenses.ValueEquals(other.Licenses)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedDtm.ValueEquals(other.CreatedDtm)
+            && Deleted.ValueEquals(other.Deleted)
+            && LastModifiedDtm.ValueEquals(other.LastModifiedDtm)
+            && Roles.ValueEquals(other.Roles)
+            && IsGlobal.ValueEquals(other.IsGlobal)
+            && MainCategory.ValueEquals(other.MainCategory)
+            && OtherCategories.ValueEquals(other.OtherCategories)
+            && Domains.ValueEquals(other.Domains)
+            && LogoUrl.ValueEquals(other.LogoUrl)
+            && SignOnUrl.ValueEquals(other.SignOnUrl)
+            && Links.ValueEquals(other.Links);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(InstanceName);
+        hash.AddValue(Status);
+        hash.AddValue(RiskLevel);
+        hash.AddValue(Vendor);
+        hash.AddValue(Licenses);
+        hash.AddValue(CustomFields);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedDtm);
+        hash.AddValue(Deleted);
+        hash.AddValue(LastModifiedDtm);
+        hash.AddValue(Roles);
+        hash.AddValue(IsGlobal);
+        hash.AddValue(MainCategory);
+        hash.AddValue(OtherCategories);
+        hash.AddValue(Domains);
+        hash.AddValue(LogoUrl);
+        hash.AddValue(SignOnUrl);
+        hash.AddValue(Links);
+
+        return hash.ToHashCode();
+    }
 }

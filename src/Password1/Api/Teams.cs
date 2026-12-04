@@ -35,7 +35,7 @@ public sealed class Teams
     /// Delete a team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteApiPeopleV1TeamsByIdError"/> when the server returns an error response.</exception>
@@ -67,7 +67,7 @@ public sealed class Teams
     /// Get a team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamListItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiPeopleV1TeamsByIdError"/> when the server returns an error response.</exception>
@@ -96,7 +96,7 @@ public sealed class Teams
     /// <summary>
     /// List teams
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamListItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiPeopleV1TeamsListError"/> when the server returns an error response.</exception>
@@ -124,7 +124,7 @@ public sealed class Teams
     /// <summary>
     /// Get the team hierarchy
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TeamTree"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiPeopleV1TeamsTreeError"/> when the server returns an error response.</exception>
@@ -153,7 +153,7 @@ public sealed class Teams
     /// Create or update a team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TeamListItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutApiPeopleV1TeamsError"/> when the server returns an error response.</exception>

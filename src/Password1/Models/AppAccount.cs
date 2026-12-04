@@ -35,7 +35,7 @@ public record AppAccount
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public StatusAppAccount? Status { get; init; }
 
     /// <summary>
     /// The timestamp of the account's last login

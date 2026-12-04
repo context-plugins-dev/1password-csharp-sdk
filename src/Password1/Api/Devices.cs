@@ -35,7 +35,7 @@ public sealed class Devices
     /// Delete a device
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteApiAssetsV1ByIdError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class Devices
     /// List devices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DevicePage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAssetsV1Error"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class Devices
     /// Get a device
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Device"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAssetsV1ByIdError"/> when the server returns an error response.</exception>
@@ -134,7 +134,7 @@ public sealed class Devices
     /// List device custom fields
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DeviceCustomFieldPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiAssetsV1CustomfieldsError"/> when the server returns an error response.</exception>
@@ -173,7 +173,7 @@ public sealed class Devices
     /// Update selected details of a device
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Device"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchApiAssetsV1ByIdError"/> when the server returns an error response.</exception>
@@ -205,7 +205,7 @@ public sealed class Devices
     /// Create or replace a device
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Device"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutApiAssetsV1ByIdError"/> when the server returns an error response.</exception>

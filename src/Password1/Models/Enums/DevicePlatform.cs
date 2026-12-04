@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<DevicePlatform>))]
-public sealed record DevicePlatform : OpenStringEnum<DevicePlatform>
+public sealed class DevicePlatform : OpenStringEnum<DevicePlatform>
 {
     private DevicePlatform(string value) : base(value)
     {

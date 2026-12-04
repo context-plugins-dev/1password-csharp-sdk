@@ -3,7 +3,7 @@ using Password1.Core.Models;
 
 namespace Password1.Models;
 
-public record ConnectToken400Error1
+public record ConnectToken400ErrorPostConnectToken
 {
     /// <summary>
     /// The OAuth 2.0 error code.

@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The 1Password account type for the customer. Individual (I) or Family (F). Team and business accounts are not supported.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<AccountType>))]
-public sealed record AccountType : OpenStringEnum<AccountType>
+public sealed class AccountType : OpenStringEnum<AccountType>
 {
     private AccountType(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace Password1.Models.Enums;
 /// The type of action performed on the item.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ActionEnum>))]
-public sealed record ActionEnum : OpenStringEnum<ActionEnum>
+public sealed class ActionEnum : OpenStringEnum<ActionEnum>
 {
     private ActionEnum(string value) : base(value)
     {

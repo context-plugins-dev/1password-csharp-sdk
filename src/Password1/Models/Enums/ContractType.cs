@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ContractType>))]
-public sealed record ContractType : OpenStringEnum<ContractType>
+public sealed class ContractType : OpenStringEnum<ContractType>
 {
     private ContractType(string value) : base(value)
     {

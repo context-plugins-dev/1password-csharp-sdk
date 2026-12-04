@@ -35,7 +35,7 @@ public sealed class Contracts
     /// Delete a contract
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteApiContractsV1ByIdError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class Contracts
     /// List contracts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ContractPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiContractsV1Error"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class Contracts
     /// Get a contract
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Contract"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiContractsV1ByIdError"/> when the server returns an error response.</exception>
@@ -134,7 +134,7 @@ public sealed class Contracts
     /// Create or update a contract
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Contract"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutApiContractsV1Error"/> when the server returns an error response.</exception>

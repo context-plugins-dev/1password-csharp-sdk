@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<AppLicensePaymentMethod>))]
-public sealed record AppLicensePaymentMethod : OpenStringEnum<AppLicensePaymentMethod>
+public sealed class AppLicensePaymentMethod : OpenStringEnum<AppLicensePaymentMethod>
 {
     private AppLicensePaymentMethod(string value) : base(value)
     {
