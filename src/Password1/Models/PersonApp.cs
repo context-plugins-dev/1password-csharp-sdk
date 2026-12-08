@@ -27,12 +27,12 @@ public record PersonApp
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public StatusSaaSManagerApplicationsApi? Status { get; init; }
+    public StatusApp? Status { get; init; }
 
     /// <summary>
     /// The person's account on the application
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("appUser")]
-    public AppAccount? AppUser { get; init; }
+    public AppAccountSaaSManagerPeopleApi? AppUser { get; init; }
 }

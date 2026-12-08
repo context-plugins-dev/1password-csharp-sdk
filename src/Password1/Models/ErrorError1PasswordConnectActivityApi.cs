@@ -6,7 +6,7 @@ namespace Password1.Models;
 /// <summary>
 /// Represents an error response from the Connect server.
 /// </summary>
-public record ErrorError1PasswordConnectServerActivityApi
+public record ErrorError1PasswordConnectActivityApi
 {
     /// <summary>
     /// The HTTP status code.

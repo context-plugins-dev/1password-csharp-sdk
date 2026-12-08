@@ -4,9 +4,6 @@ using Password1.Core.Enum;
 
 namespace Password1.Models.Enums;
 
-/// <summary>
-/// The operation to perform.
-/// </summary>
 [JsonConverter(typeof(StringEnumConverter<Op>))]
 public sealed class Op : OpenStringEnum<Op>
 {

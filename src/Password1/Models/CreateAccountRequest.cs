@@ -27,7 +27,7 @@ public record CreateAccountRequest
     /// The 1Password account type for the customer. Individual (I) or Family (F). Team and business accounts are not supported.
     /// </summary>
     [JsonPropertyName("account_type")]
-    public required AccountType AccountType
+    public required AccountTypeCreateAccountRequest AccountType
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

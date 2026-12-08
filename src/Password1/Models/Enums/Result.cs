@@ -4,9 +4,6 @@ using Password1.Core.Enum;
 
 namespace Password1.Models.Enums;
 
-/// <summary>
-/// The result status of the request.
-/// </summary>
 [JsonConverter(typeof(StringEnumConverter<Result>))]
 public sealed class Result : OpenStringEnum<Result>
 {

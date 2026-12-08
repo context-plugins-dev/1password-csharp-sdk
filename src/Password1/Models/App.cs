@@ -45,7 +45,7 @@ public record App
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public StatusSaaSManagerApplicationsApi? Status { get; init; }
+    public StatusApp? Status { get; init; }
 
     /// <summary>
     /// Optional OAuth access risk level: Low, Medium or High

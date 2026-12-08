@@ -39,7 +39,7 @@ try
         Body = new CreateAccountRequest
         {
             AccountUid = "some example string",
-            AccountType = AccountType.I,
+            AccountType = AccountTypeCreateAccountRequest.I,
             Domain = "some example string",
         },
     });
@@ -293,6 +293,62 @@ catch (ApiException<UpdatePartnerAccountError> ex)
 > Source: [Activity](src/Password1/Api/Activity.cs)
 
 <details>
+<summary><code>Task&lt;IReadOnlyList&lt;ApiRequestModel&gt;&gt; GetApiActivity(GetApiActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Activity.GetApiActivity(new GetApiActivityRequest { Limit = 10, Offset = 50 });
+    // TODO: Handle 'response' of type IReadOnlyList<ApiRequestModel>
+}
+catch (ApiException<GetApiActivityError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetApiActivityRequest](src/Password1/Requests/Activity/GetApiActivityRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>IReadOnlyList&lt;[ApiRequestModel](src/Password1/Models/ApiRequestModel.cs)&gt;</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetApiActivityError](src/Password1/Errors/GetApiActivityError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
 <summary><code>Task&lt;IReadOnlyList&lt;ApiRequestModel&gt;&gt; ListActivity(ListActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
@@ -321,9 +377,9 @@ try
 }
 catch (ApiException<ListActivityError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -1876,6 +1932,190 @@ catch (ApiException<PutApiAssetsV1ByIdError> ex)
 > Source: [Files](src/Password1/Api/Files.cs)
 
 <details>
+<summary><code>Task&lt;BinaryContent&gt; DownloadFileById(DownloadFileByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Files.DownloadFileById(new DownloadFileByIdRequest
+    {
+        VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        ItemUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        FileUuid = "some example string",
+    });
+    // TODO: Handle 'response' of type BinaryContent
+}
+catch (ApiException<DownloadFileByIdError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[DownloadFileByIdRequest](src/Password1/Requests/Files/DownloadFileByIdRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>BinaryContent</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[DownloadFileByIdError](src/Password1/Errors/DownloadFileByIdError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;File&gt; GetDetailsOfFileById(GetDetailsOfFileByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Files.GetDetailsOfFileById(new GetDetailsOfFileByIdRequest
+    {
+        VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        ItemUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        FileUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        InlineFiles = true,
+    });
+    // TODO: Handle 'response' of type File
+}
+catch (ApiException<GetDetailsOfFileByIdError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetDetailsOfFileByIdRequest](src/Password1/Requests/Files/GetDetailsOfFileByIdRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[File](src/Password1/Models/File.cs)</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetDetailsOfFileByIdError](src/Password1/Errors/GetDetailsOfFileByIdError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;IReadOnlyList&lt;File&gt;&gt; GetItemFiles(GetItemFilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Files.GetItemFiles(new GetItemFilesRequest
+    {
+        VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        ItemUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        InlineFiles = true,
+    });
+    // TODO: Handle 'response' of type IReadOnlyList<File>
+}
+catch (ApiException<GetItemFilesError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetItemFilesRequest](src/Password1/Requests/Files/GetItemFilesRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>IReadOnlyList&lt;[File](src/Password1/Models/File.cs)&gt;</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetItemFilesError](src/Password1/Errors/GetItemFilesError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
 <summary><code>Task&lt;File&gt; GetFileById(GetFileByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
@@ -1909,9 +2149,9 @@ try
 }
 catch (ApiException<GetFileByIdError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -1980,9 +2220,9 @@ try
 }
 catch (ApiException<GetFileContentError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2050,9 +2290,9 @@ try
 }
 catch (ApiException<ListFilesError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2092,73 +2332,10 @@ catch (ApiException<ListFilesError> ex)
 > Source: [Health](src/Password1/Api/Health.cs)
 
 <details>
-<summary><code>Task&lt;ServerHealth&gt; GetHealth(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Returns detailed information about the state of the Connect server and its service dependencies, including the 1Password service connectivity status.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-```csharp
-try
-{
-    var response = await client.Health.GetHealth();
-    // TODO: Handle 'response' of type ServerHealth
-}
-catch (ApiException<RawError> ex)
-{
-    // TODO: Handle 'ex.Error' of type RawError
-}
-```
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**OnSuccess**: <code>[ServerHealth](src/Password1/Models/ServerHealth.cs)</code>
-
-**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Password1/Core/ErrorResponse/RawError.cs)&gt;</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
 <summary><code>Task&lt;string&gt; GetHeartbeat(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
-
-### Description
-
-<dl>
-<dd>
-
-Returns a simple response to indicate that the Connect server is active and responding to requests. This endpoint does not require authentication.
-
-</dd>
-</dl>
 
 ### Usage
 
@@ -2186,6 +2363,49 @@ catch (ApiException<RawError> ex)
 <dd>
 
 **OnSuccess**: <code>string</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Password1/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;HealthResponse&gt; GetServerHealth(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Health.GetServerHealth();
+    // TODO: Handle 'response' of type HealthResponse
+}
+catch (ApiException<RawError> ex)
+{
+    // TODO: Handle 'ex.Error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[HealthResponse](src/Password1/Models/HealthResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Password1/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2332,6 +2552,374 @@ catch (ApiException<ListItemUsagesV2Error> ex)
 > Source: [Items](src/Password1/Api/Items.cs)
 
 <details>
+<summary><code>Task&lt;FullItem&gt; CreateVaultItem(CreateVaultItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Items.CreateVaultItem(new CreateVaultItemRequest { VaultUuid = "some example string" });
+    // TODO: Handle 'response' of type FullItem
+}
+catch (ApiException<CreateVaultItemError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[CreateVaultItemRequest](src/Password1/Requests/Items/CreateVaultItemRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](src/Password1/Models/FullItem.cs)</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[CreateVaultItemError](src/Password1/Errors/CreateVaultItemError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task DeleteVaultItem(DeleteVaultItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    await client.Items.DeleteVaultItem(new DeleteVaultItemRequest
+    {
+        VaultUuid = "some example string",
+        ItemUuid = "some example string",
+    });
+}
+catch (ApiException<DeleteVaultItemError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[DeleteVaultItemRequest](src/Password1/Requests/Items/DeleteVaultItemRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: No content
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[DeleteVaultItemError](src/Password1/Errors/DeleteVaultItemError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;FullItem&gt; GetVaultItemById(GetVaultItemByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Items.GetVaultItemById(new GetVaultItemByIdRequest
+    {
+        VaultUuid = "some example string",
+        ItemUuid = "some example string",
+    });
+    // TODO: Handle 'response' of type FullItem
+}
+catch (ApiException<GetVaultItemByIdError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetVaultItemByIdRequest](src/Password1/Requests/Items/GetVaultItemByIdRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](src/Password1/Models/FullItem.cs)</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetVaultItemByIdError](src/Password1/Errors/GetVaultItemByIdError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;IReadOnlyList&lt;Item1PasswordConnectItemsApi&gt;&gt; GetVaultItems(GetVaultItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Items.GetVaultItems(new GetVaultItemsRequest
+    {
+        VaultUuid = "some example string",
+        Filter = "title eq \"Some Item Name\"",
+    });
+    // TODO: Handle 'response' of type IReadOnlyList<Item1PasswordConnectItemsApi>
+}
+catch (ApiException<GetVaultItemsError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetVaultItemsRequest](src/Password1/Requests/Items/GetVaultItemsRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>IReadOnlyList&lt;[Item1PasswordConnectItemsApi](src/Password1/Models/Item1PasswordConnectItemsApi.cs)&gt;</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetVaultItemsError](src/Password1/Errors/GetVaultItemsError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;FullItem&gt; PatchVaultItem(PatchVaultItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports `add`, `remove` and `replace` operations.
+
+When modifying a specific ItemField, the ItemField's ID in the `path` attribute of the operation object: `/fields/{fieldId}`
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Items.PatchVaultItem(new PatchVaultItemRequest
+    {
+        VaultUuid = "some example string",
+        ItemUuid = "some example string",
+        Body = [new Patch { Op = Op.Replace, Path = "/", Value = new Dictionary<string, JsonElement>() }],
+    });
+    // TODO: Handle 'response' of type FullItem
+}
+catch (ApiException<PatchVaultItemError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[PatchVaultItemRequest](src/Password1/Requests/Items/PatchVaultItemRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](src/Password1/Models/FullItem.cs)</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[PatchVaultItemError](src/Password1/Errors/PatchVaultItemError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;FullItem&gt; UpdateVaultItem(UpdateVaultItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Items.UpdateVaultItem(new UpdateVaultItemRequest
+    {
+        VaultUuid = "some example string",
+        ItemUuid = "some example string",
+    });
+    // TODO: Handle 'response' of type FullItem
+}
+catch (ApiException<UpdateVaultItemError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[UpdateVaultItemRequest](src/Password1/Requests/Items/UpdateVaultItemRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](src/Password1/Models/FullItem.cs)</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[UpdateVaultItemError](src/Password1/Errors/UpdateVaultItemError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
 <summary><code>Task&lt;FullItem&gt; CreateItem(CreateItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
@@ -2358,15 +2946,19 @@ try
     var response = await client.Items.CreateItem(new CreateItemRequest
     {
         VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
-        Body = new FullItem(),
+        Body = new FullItem
+        {
+            Vault = new Vault1PasswordConnectItemsApi { Id = "some example string" },
+            Category = Category.Login,
+        },
     });
     // TODO: Handle 'response' of type FullItem
 }
 catch (ApiException<CreateItemError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2433,9 +3025,9 @@ try
 }
 catch (ApiException<DeleteItemError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2503,9 +3095,9 @@ try
 }
 catch (ApiException<GetItemByIdError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2541,7 +3133,7 @@ catch (ApiException<GetItemByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Item1PasswordConnectServerItemsApi&gt;&gt; ListItems(ListItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Item1PasswordConnectItemsApi&gt;&gt; ListItems(ListItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2568,13 +3160,13 @@ try
     {
         VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
     });
-    // TODO: Handle 'response' of type IReadOnlyList<Item1PasswordConnectServerItemsApi>
+    // TODO: Handle 'response' of type IReadOnlyList<Item1PasswordConnectItemsApi>
 }
 catch (ApiException<ListItemsError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2597,7 +3189,7 @@ catch (ApiException<ListItemsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Item1PasswordConnectServerItemsApi](src/Password1/Models/Item1PasswordConnectServerItemsApi.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Item1PasswordConnectItemsApi](src/Password1/Models/Item1PasswordConnectItemsApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[ListItemsError](src/Password1/Errors/ListItemsError.cs)&gt;</code>
 
@@ -2637,15 +3229,15 @@ try
     {
         VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
         ItemUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
-        Body = [new JsonPatch { Op = Op.Add, Path = "some example string" }],
+        Body = [new JsonPatch { Op = OpJsonPatch.Add, Path = "some example string" }],
     });
     // TODO: Handle 'response' of type FullItem
 }
 catch (ApiException<PatchItemError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2708,15 +3300,19 @@ try
     {
         VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
         ItemUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
-        Body = new FullItem(),
+        Body = new FullItem
+        {
+            Vault = new Vault1PasswordConnectItemsApi { Id = "some example string" },
+            Category = Category.Login,
+        },
     });
     // TODO: Handle 'response' of type FullItem
 }
 catch (ApiException<ReplaceItemError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -2756,7 +3352,7 @@ catch (ApiException<ReplaceItemError> ex)
 > Source: [Metrics](src/Password1/Api/Metrics.cs)
 
 <details>
-<summary><code>Task&lt;string&gt; GetMetrics(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;string&gt; GetPrometheusMetrics(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2766,7 +3362,7 @@ catch (ApiException<ReplaceItemError> ex)
 <dl>
 <dd>
 
-Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and resource usage.
+See Prometheus documentation for a complete data model.
 
 </dd>
 </dl>
@@ -2779,7 +3375,7 @@ Returns Prometheus-compatible metrics about the Connect server including request
 ```csharp
 try
 {
-    var response = await client.Metrics.GetMetrics();
+    var response = await client.Metrics.GetPrometheusMetrics();
     // TODO: Handle 'response' of type string
 }
 catch (ApiException<RawError> ex)
@@ -4154,7 +4750,119 @@ catch (ApiException<PutApiPeopleV1TeamsError> ex)
 > Source: [Vaults](src/Password1/Api/Vaults.cs)
 
 <details>
-<summary><code>Task&lt;Vault&gt; GetVaultById(GetVaultByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Vault1PasswordConnectServerVaultsApi&gt; GetVaultById1(GetVaultById1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Vaults.GetVaultById1(new GetVaultById1Request { VaultUuid = "some example string" });
+    // TODO: Handle 'response' of type Vault1PasswordConnectServerVaultsApi
+}
+catch (ApiException<GetVaultById1Error> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetVaultById1Request](src/Password1/Requests/Vaults/GetVaultById1Request.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[Vault1PasswordConnectServerVaultsApi](src/Password1/Models/Vault1PasswordConnectServerVaultsApi.cs)</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetVaultById1Error](src/Password1/Errors/GetVaultById1Error.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;IReadOnlyList&lt;Vault1PasswordConnectServerVaultsApi&gt;&gt; GetVaults(GetVaultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.Vaults.GetVaults(new GetVaultsRequest { Filter = "name eq \"Some Vault Name\"" });
+    // TODO: Handle 'response' of type IReadOnlyList<Vault1PasswordConnectServerVaultsApi>
+}
+catch (ApiException<GetVaultsError> ex)
+{
+    if (ex.Error.TryGetErrorResponseModel(out var error))
+    {
+        // TODO: Handle 'error' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[GetVaultsRequest](src/Password1/Requests/Vaults/GetVaultsRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>IReadOnlyList&lt;[Vault1PasswordConnectServerVaultsApi](src/Password1/Models/Vault1PasswordConnectServerVaultsApi.cs)&gt;</code>
+
+**OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetVaultsError](src/Password1/Errors/GetVaultsError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;Vault1PasswordConnectServerVaultsApi&gt; GetVaultById(GetVaultByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4181,13 +4889,13 @@ try
     {
         VaultUuid = Guid.Parse("00000000-0000-0000-0000-000000000000"),
     });
-    // TODO: Handle 'response' of type Vault
+    // TODO: Handle 'response' of type Vault1PasswordConnectServerVaultsApi
 }
 catch (ApiException<GetVaultByIdError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -4210,7 +4918,7 @@ catch (ApiException<GetVaultByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Vault](src/Password1/Models/Vault.cs)</code>
+**OnSuccess**: <code>[Vault1PasswordConnectServerVaultsApi](src/Password1/Models/Vault1PasswordConnectServerVaultsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[GetVaultByIdError](src/Password1/Errors/GetVaultByIdError.cs)&gt;</code>
 
@@ -4223,7 +4931,7 @@ catch (ApiException<GetVaultByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Vault&gt;&gt; ListVaults(ListVaultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;Vault1PasswordConnectServerVaultsApi&gt;&gt; ListVaults(ListVaultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4247,13 +4955,13 @@ Returns a list of all vaults the Connect server has been authorized to access. E
 try
 {
     var response = await client.Vaults.ListVaults(new ListVaultsRequest());
-    // TODO: Handle 'response' of type IReadOnlyList<Vault>
+    // TODO: Handle 'response' of type IReadOnlyList<Vault1PasswordConnectServerVaultsApi>
 }
 catch (ApiException<ListVaultsError> ex)
 {
-    if (ex.Error.TryGetError1PasswordConnectServerActivityApi(out var error))
+    if (ex.Error.TryGetError1PasswordConnectActivityApi(out var error))
     {
-        // TODO: Handle 'error' of type Error1PasswordConnectServerActivityApi
+        // TODO: Handle 'error' of type Error1PasswordConnectActivityApi
     }
 }
 ```
@@ -4276,7 +4984,7 @@ catch (ApiException<ListVaultsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Vault](src/Password1/Models/Vault.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[Vault1PasswordConnectServerVaultsApi](src/Password1/Models/Vault1PasswordConnectServerVaultsApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Password1/Core/Exceptions/ApiException.cs)&lt;[ListVaultsError](src/Password1/Errors/ListVaultsError.cs)&gt;</code>
 

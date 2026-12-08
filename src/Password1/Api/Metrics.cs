@@ -25,19 +25,19 @@ public sealed class Metrics
     }
 
     /// <summary>
-    /// 1Password Get Server Metrics
+    /// Query server for exposed Prometheus metrics
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and resource usage.
+    /// See Prometheus documentation for a complete data model.
     /// </remarks>
-    public Task<string> GetMetrics(RequestOptions? requestOptions = null,
+    public Task<string> GetPrometheusMetrics(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/metrics"),
+            _server.Secondary1PasswordConnectHealthApi("/metrics"),
             [],
             [],
             [],

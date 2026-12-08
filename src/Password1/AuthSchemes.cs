@@ -11,7 +11,8 @@ namespace Password1;
 internal sealed class AuthSchemes
 {
     public IAuthScheme BearerAuth { get; }
-    public IAuthScheme BearerAuth1PasswordConnectServerActivityApi { get; }
+    public IAuthScheme ConnectToken { get; }
+    public IAuthScheme BearerAuth1PasswordConnectActivityApi { get; }
     public IAuthScheme Oauth2AuthorizationCode { get; }
     public IAuthScheme Oauth2ClientCredentials { get; }
     public IAuthScheme ClientBasicAuth { get; }
@@ -23,12 +24,17 @@ internal sealed class AuthSchemes
                 "BearerAuth",
                 options.BearerAuthProvider,
                 options.BearerAuth ?? EnvironmentVariables.Get("PASSWORD1_BEARER_AUTH"));
-        BearerAuth1PasswordConnectServerActivityApi =
+        ConnectToken =
             BearerAuthScheme.Create(
-                "BearerAuth1PasswordConnectServerActivityApi",
-                options.BearerAuth1PasswordConnectServerActivityApiProvider,
-                options.BearerAuth1PasswordConnectServerActivityApi ??
-                    EnvironmentVariables.Get("PASSWORD1_BEARER_AUTH1_PASSWORD_CONNECT_SERVER_ACTIVITY_API"));
+                "ConnectToken",
+                options.ConnectTokenProvider,
+                options.ConnectToken ?? EnvironmentVariables.Get("PASSWORD1_CONNECT_TOKEN"));
+        BearerAuth1PasswordConnectActivityApi =
+            BearerAuthScheme.Create(
+                "BearerAuth1PasswordConnectActivityApi",
+                options.BearerAuth1PasswordConnectActivityApiProvider,
+                options.BearerAuth1PasswordConnectActivityApi ??
+                    EnvironmentVariables.Get("PASSWORD1_BEARER_AUTH1_PASSWORD_CONNECT_ACTIVITY_API"));
         Oauth2AuthorizationCode =
             OAuth2RefreshableScheme<OAuth2AuthorizationCodeCredentials>.Create(
                 "Oauth2AuthorizationCode",

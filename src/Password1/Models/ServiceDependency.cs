@@ -4,19 +4,20 @@ using Password1.Core.Models;
 namespace Password1.Models;
 
 /// <summary>
-/// Represents an error response from the Connect server.
+/// The state of a registered server dependency.
 /// </summary>
-public record Error1PasswordConnectServerActivityApi
+public record ServiceDependency
 {
-    /// <summary>
-    /// The HTTP status code.
-    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("service")]
+    public string? Service { get; init; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public int? Status { get; init; }
+    public string? Status { get; init; }
 
     /// <summary>
-    /// A human-readable error message.
+    /// Human-readable message for explaining the current state.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("message")]

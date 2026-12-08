@@ -5,7 +5,7 @@ using Password1.Core.Enum;
 namespace Password1.Models.Enums;
 
 /// <summary>
-/// The application's status in SaaS Manager.
+/// The account's status on the application
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusSaaSManagerApplicationsApi>))]
 public sealed class StatusSaaSManagerApplicationsApi : OpenStringEnum<StatusSaaSManagerApplicationsApi>
@@ -14,56 +14,56 @@ public sealed class StatusSaaSManagerApplicationsApi : OpenStringEnum<StatusSaaS
     {
     }
 
-    public static readonly StatusSaaSManagerApplicationsApi New = new("New");
+    public static readonly StatusSaaSManagerApplicationsApi Active = new("Active");
 
-    public static readonly StatusSaaSManagerApplicationsApi InReview = new("InReview");
+    public static readonly StatusSaaSManagerApplicationsApi Inactive = new("Inactive");
 
-    public static readonly StatusSaaSManagerApplicationsApi Managed = new("Managed");
+    public static readonly StatusSaaSManagerApplicationsApi NotProvisioned = new("NotProvisioned");
 
-    public static readonly StatusSaaSManagerApplicationsApi Accepted = new("Accepted");
+    public static readonly StatusSaaSManagerApplicationsApi Suspended = new("Suspended");
 
-    public static readonly StatusSaaSManagerApplicationsApi Ignored = new("Ignored");
+    public static readonly StatusSaaSManagerApplicationsApi Deleted = new("Deleted");
 
-    public static readonly StatusSaaSManagerApplicationsApi PlanToClose = new("PlanToClose");
+    public static readonly StatusSaaSManagerApplicationsApi Unknown = new("Unknown");
 
-    public static readonly StatusSaaSManagerApplicationsApi Closed = new("Closed");
+    public static readonly StatusSaaSManagerApplicationsApi WaitingToProvision = new("WaitingToProvision");
 
-    public TResult Match<TResult>(Func<TResult> onNew,
-        Func<TResult> onInReview,
-        Func<TResult> onManaged,
-        Func<TResult> onAccepted,
-        Func<TResult> onIgnored,
-        Func<TResult> onPlanToClose,
-        Func<TResult> onClosed,
+    public TResult Match<TResult>(Func<TResult> onActive,
+        Func<TResult> onInactive,
+        Func<TResult> onNotProvisioned,
+        Func<TResult> onSuspended,
+        Func<TResult> onDeleted,
+        Func<TResult> onUnknown,
+        Func<TResult> onWaitingToProvision,
         Func<string, TResult> otherwise) =>
         this switch
         {
-            _ when this == New => onNew(),
-            _ when this == InReview => onInReview(),
-            _ when this == Managed => onManaged(),
-            _ when this == Accepted => onAccepted(),
-            _ when this == Ignored => onIgnored(),
-            _ when this == PlanToClose => onPlanToClose(),
-            _ when this == Closed => onClosed(),
+            _ when this == Active => onActive(),
+            _ when this == Inactive => onInactive(),
+            _ when this == NotProvisioned => onNotProvisioned(),
+            _ when this == Suspended => onSuspended(),
+            _ when this == Deleted => onDeleted(),
+            _ when this == Unknown => onUnknown(),
+            _ when this == WaitingToProvision => onWaitingToProvision(),
             _ => otherwise(Value)
         };
 
-    public void Match(Action onNew,
-        Action onInReview,
-        Action onManaged,
-        Action onAccepted,
-        Action onIgnored,
-        Action onPlanToClose,
-        Action onClosed,
+    public void Match(Action onActive,
+        Action onInactive,
+        Action onNotProvisioned,
+        Action onSuspended,
+        Action onDeleted,
+        Action onUnknown,
+        Action onWaitingToProvision,
         Action<string> otherwise)
     {
-        if (this == New) onNew();
-        else if (this == InReview) onInReview();
-        else if (this == Managed) onManaged();
-        else if (this == Accepted) onAccepted();
-        else if (this == Ignored) onIgnored();
-        else if (this == PlanToClose) onPlanToClose();
-        else if (this == Closed) onClosed();
+        if (this == Active) onActive();
+        else if (this == Inactive) onInactive();
+        else if (this == NotProvisioned) onNotProvisioned();
+        else if (this == Suspended) onSuspended();
+        else if (this == Deleted) onDeleted();
+        else if (this == Unknown) onUnknown();
+        else if (this == WaitingToProvision) onWaitingToProvision();
         else otherwise(Value);
     }
 }

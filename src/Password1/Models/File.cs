@@ -1,51 +1,47 @@
-using System;
 using System.Text.Json.Serialization;
 using Password1.Core.Models;
 
 namespace Password1.Models;
 
-/// <summary>
-/// Represents a file attached to an item in a vault.
-/// </summary>
 public record File
 {
     /// <summary>
-    /// The unique identifier for the file.
+    /// ID of the file
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("id")]
-    public Guid? Id { get; init; }
+    public string? Id { get; init; }
 
     /// <summary>
-    /// The name of the file.
+    /// Name of the file
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// The size of the file in bytes.
+    /// Size in bytes of the file
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("size")]
     public int? Size { get; init; }
 
     /// <summary>
-    /// The API path to retrieve the file content.
+    /// Path of the Connect API that can be used to download the contents of this file.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("content_path")]
     public string? ContentPath { get; init; }
 
     /// <summary>
-    /// A reference to a section within an item.
+    /// For files that are in a section, this field describes the section.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("section")]
-    public SectionRef? Section { get; init; }
+    public Section? Section { get; init; }
 
     /// <summary>
-    /// The base64-encoded file content, included when inline_files is true.
+    /// Base64-encoded contents of the file. Only set if size &lt;= OP_MAX_INLINE_FILE_SIZE_KB kb and <c>inline_files</c> is set to <c>true</c>.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("content")]

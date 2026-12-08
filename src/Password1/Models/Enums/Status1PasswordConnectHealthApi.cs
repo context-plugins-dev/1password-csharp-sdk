@@ -7,18 +7,18 @@ namespace Password1.Models.Enums;
 /// <summary>
 /// The status of the dependency.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status1PasswordConnectServerHealthApi>))]
-public sealed class Status1PasswordConnectServerHealthApi : OpenStringEnum<Status1PasswordConnectServerHealthApi>
+[JsonConverter(typeof(StringEnumConverter<Status1PasswordConnectHealthApi>))]
+public sealed class Status1PasswordConnectHealthApi : OpenStringEnum<Status1PasswordConnectHealthApi>
 {
-    private Status1PasswordConnectServerHealthApi(string value) : base(value)
+    private Status1PasswordConnectHealthApi(string value) : base(value)
     {
     }
 
-    public static readonly Status1PasswordConnectServerHealthApi Active = new("ACTIVE");
+    public static readonly Status1PasswordConnectHealthApi Active = new("ACTIVE");
 
-    public static readonly Status1PasswordConnectServerHealthApi Inactive = new("INACTIVE");
+    public static readonly Status1PasswordConnectHealthApi Inactive = new("INACTIVE");
 
-    public static readonly Status1PasswordConnectServerHealthApi Error = new("ERROR");
+    public static readonly Status1PasswordConnectHealthApi Error = new("ERROR");
 
     public TResult Match<TResult>(Func<TResult> onActive,
         Func<TResult> onInactive,

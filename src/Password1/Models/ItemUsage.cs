@@ -50,7 +50,7 @@ public record ItemUsage
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("action")]
-    public ActionEnum? Action { get; init; }
+    public Action1PasswordEventsItemUsagesApi? Action { get; init; }
 
     /// <summary>
     /// Represents a user involved in an event.

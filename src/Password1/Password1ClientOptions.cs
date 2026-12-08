@@ -32,10 +32,15 @@ public class Password1ClientOptions
     public string? BearerAuth { get; set; }
     public CredentialProvider<string>? BearerAuthProvider { get; set; }
     /// <summary>
+    /// A bearer access token obtained via OAuth 2.0.
+    /// </summary>
+    public string? ConnectToken { get; set; }
+    public CredentialProvider<string>? ConnectTokenProvider { get; set; }
+    /// <summary>
     /// A Connect server access token generated from 1Password. Each request must include this token in the Authorization header.
     /// </summary>
-    public string? BearerAuth1PasswordConnectServerActivityApi { get; set; }
-    public CredentialProvider<string>? BearerAuth1PasswordConnectServerActivityApiProvider { get; set; }
+    public string? BearerAuth1PasswordConnectActivityApi { get; set; }
+    public CredentialProvider<string>? BearerAuth1PasswordConnectActivityApiProvider { get; set; }
     /// <summary>
     /// OAuth 2.0. Obtain an access token via the Client Credentials or Authorization Code flow, then send it as <c>Authorization: Bearer &lt;token&gt;</c>.
     /// </summary>

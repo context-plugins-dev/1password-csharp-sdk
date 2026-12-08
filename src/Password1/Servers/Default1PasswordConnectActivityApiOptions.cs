@@ -2,7 +2,7 @@ using Password1.Core.Models;
 
 namespace Password1.Servers;
 
-public class Default1PasswordConnectServerActivityApiOptions
+public class Default1PasswordConnectActivityApiOptions
 {
     public ProductionOptions Production { get; set; } = new();
 
@@ -11,6 +11,6 @@ public class Default1PasswordConnectServerActivityApiOptions
 
     public class ProductionOptions
     {
-        public string BaseUrl { get; set; } = "http://localhost:8080";
+        public string BaseUrl { get; set; } = "http://localhost:8080/v1";
     }
 }

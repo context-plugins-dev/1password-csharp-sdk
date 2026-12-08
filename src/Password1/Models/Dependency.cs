@@ -18,7 +18,7 @@ public record Dependency
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1PasswordConnectServerHealthApi? Status { get; init; }
+    public Status1PasswordConnectHealthApi? Status { get; init; }
 
     /// <summary>
     /// Additional information about the dependency status.

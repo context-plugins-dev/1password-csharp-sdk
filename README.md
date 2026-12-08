@@ -62,7 +62,8 @@ Register the client with `IServiceCollection` and resolve it from the container.
 services.AddPassword1Client(options =>
 {
     options.BearerAuth = "YOUR_BEARER_TOKEN";
-    options.BearerAuth1PasswordConnectServerActivityApi = "YOUR_BEARER_TOKEN";
+    options.ConnectToken = "YOUR_BEARER_TOKEN";
+    options.BearerAuth1PasswordConnectActivityApi = "YOUR_BEARER_TOKEN";
     options.Oauth2AuthorizationCode =
         new OAuth2AuthorizationCodeCredentials
         {
@@ -105,7 +106,8 @@ var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 var options = new Password1ClientOptions
 {
     BearerAuth = "YOUR_BEARER_TOKEN",
-    BearerAuth1PasswordConnectServerActivityApi = "YOUR_BEARER_TOKEN",
+    ConnectToken = "YOUR_BEARER_TOKEN",
+    BearerAuth1PasswordConnectActivityApi = "YOUR_BEARER_TOKEN",
     Oauth2AuthorizationCode = new OAuth2AuthorizationCodeCredentials
     {
         ClientId = "YOUR_CLIENT_ID",
@@ -163,7 +165,8 @@ Any credential option left `null` is read from an environment variable when the 
 | Option | Environment variables |
 | --- | --- |
 | `BearerAuth` | `PASSWORD1_BEARER_AUTH` |
-| `BearerAuth1PasswordConnectServerActivityApi` | `PASSWORD1_BEARER_AUTH1_PASSWORD_CONNECT_SERVER_ACTIVITY_API` |
+| `ConnectToken` | `PASSWORD1_CONNECT_TOKEN` |
+| `BearerAuth1PasswordConnectActivityApi` | `PASSWORD1_BEARER_AUTH1_PASSWORD_CONNECT_ACTIVITY_API` |
 | `Oauth2ClientCredentials` | `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID`, `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET`, `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPE` (optional) |
 | `ClientBasicAuth` | `PASSWORD1_CLIENT_BASIC_AUTH_USERNAME`, `PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD` |
 | logging | `PASSWORD1_LOG` = `info`, `debug` or `trace` (read only when no `ILoggerFactory` is set; `AddPassword1Client` always supplies the container's) |
@@ -228,7 +231,7 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 
 | Use | For |
 | --- | --- |
-| **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **66 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
+| **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **78 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** | Usage guidance for a single operation once you know which one you want — a runnable code sample, a link to its request record, and the error responses it can return. |
 
 ## Retries and Timeouts
@@ -325,7 +328,7 @@ using Password1.Core.Exceptions;     // the exception family
 using Password1.Errors;              // generated error types such as CreatePartnerAccountError
 using Password1.Requests.Accounts;   // request records such as CreatePartnerAccountRequest
 using Password1.Models;              // models such as CreateAccountRequest
-using Password1.Models.Enums;        // models such as AccountType
+using Password1.Models.Enums;        // models such as AccountTypeCreateAccountRequest
 
 try
 {
@@ -334,7 +337,7 @@ try
         Body = new CreateAccountRequest
         {
             AccountUid = "some example string",
-            AccountType = AccountType.I,
+            AccountType = AccountTypeCreateAccountRequest.I,
             Domain = "some example string",
         },
     });

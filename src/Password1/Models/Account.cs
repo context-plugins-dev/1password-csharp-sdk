@@ -22,7 +22,7 @@ public record Account
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("account_type")]
-    public AccountTypeAccount? AccountType { get; init; }
+    public AccountType? AccountType { get; init; }
 
     /// <summary>
     /// The domain associated with the customer's 1Password account.

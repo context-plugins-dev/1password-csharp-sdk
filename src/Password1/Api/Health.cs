@@ -26,50 +26,44 @@ public sealed class Health
     }
 
     /// <summary>
-    /// 1Password Get Server Health
-    /// </summary>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ServerHealth"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Returns detailed information about the state of the Connect server and its service dependencies, including the 1Password service connectivity status.
-    /// </remarks>
-    public Task<ServerHealth> GetHealth(RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/health"),
-            [],
-            [],
-            [],
-            HttpMethod.Get,
-            EmptyBody.Instance,
-            JsonResponse.Create<ServerHealth>(),
-            RawErrorResponse.Instance,
-            AuthScheme.None,
-            requestOptions,
-            cancellationToken);
-
-    /// <summary>
-    /// 1Password Check Server Status
+    /// Ping the server for liveness
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Returns a simple response to indicate that the Connect server is active and responding to requests. This endpoint does not require authentication.
-    /// </remarks>
     public Task<string> GetHeartbeat(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/heartbeat"),
+            _server.Secondary1PasswordConnectHealthApi("/heartbeat"),
             [],
             [],
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
             PlainTextResponse.CreateString(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get state of the server and its dependencies
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="HealthResponse"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
+    public Task<HealthResponse> GetServerHealth(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Secondary1PasswordConnectHealthApi("/health"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<HealthResponse>(),
             RawErrorResponse.Instance,
             AuthScheme.None,
             requestOptions,

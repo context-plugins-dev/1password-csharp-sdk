@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Password1.Core;
+using Password1.Core.Authentication;
 using Password1.Core.Exceptions;
 using Password1.Core.Models;
 using Password1.Core.Request;
@@ -31,6 +32,156 @@ public sealed class Items
     }
 
     /// <summary>
+    /// Create a new Item
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CreateVaultItemError"/> when the server returns an error response.</exception>
+    public Task<FullItem> CreateVaultItem(CreateVaultItemRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/vaults/{vaultUuid}/items"),
+            [new TemplateParam("vaultUuid", request.VaultUuid)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FullItem>(),
+            CreateVaultItemError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete an Item
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="DeleteVaultItemError"/> when the server returns an error response.</exception>
+    public Task DeleteVaultItem(DeleteVaultItemRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/vaults/{vaultUuid}/items/{itemUuid}"),
+            [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteVaultItemError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get the details of an Item
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GetVaultItemByIdError"/> when the server returns an error response.</exception>
+    public Task<FullItem> GetVaultItemById(GetVaultItemByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/vaults/{vaultUuid}/items/{itemUuid}"),
+            [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<FullItem>(),
+            GetVaultItemByIdError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get all items for inside a Vault
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Item1PasswordConnectItemsApi"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GetVaultItemsError"/> when the server returns an error response.</exception>
+    public Task<IReadOnlyList<Item1PasswordConnectItemsApi>> GetVaultItems(GetVaultItemsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/vaults/{vaultUuid}/items"),
+            [new TemplateParam("vaultUuid", request.VaultUuid)],
+            [new Param("filter", request.Filter)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Item1PasswordConnectItemsApi>>(),
+            GetVaultItemsError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a subset of Item attributes
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="PatchVaultItemError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports <c>add</c>, <c>remove</c> and <c>replace</c> operations.
+    /// <para>
+    /// When modifying a specific ItemField, the ItemField's ID in the <c>path</c> attribute of the operation object: <c>/fields/{fieldId}</c>
+    /// </para>
+    /// </remarks>
+    public Task<FullItem> PatchVaultItem(PatchVaultItemRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/vaults/{vaultUuid}/items/{itemUuid}"),
+            [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FullItem>(),
+            PatchVaultItemError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update an Item
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullItem"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="UpdateVaultItemError"/> when the server returns an error response.</exception>
+    public Task<FullItem> UpdateVaultItem(UpdateVaultItemRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/vaults/{vaultUuid}/items/{itemUuid}"),
+            [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FullItem>(),
+            UpdateVaultItemError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// 1Password Create a New Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -45,7 +196,7 @@ public sealed class Items
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/vaults/{vaultUuid}/items"),
+            _server.Default1PasswordConnectActivityApi("/v1/vaults/{vaultUuid}/items"),
             [new TemplateParam("vaultUuid", request.VaultUuid)],
             [],
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
@@ -53,7 +204,7 @@ public sealed class Items
             JsonRequest.Create(request.Body),
             JsonResponse.Create<FullItem>(),
             CreateItemError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -72,7 +223,7 @@ public sealed class Items
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
+            _server.Default1PasswordConnectActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
             [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
             [],
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
@@ -80,7 +231,7 @@ public sealed class Items
             EmptyBody.Instance,
             VoidResponse.Instance,
             DeleteItemError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -99,7 +250,7 @@ public sealed class Items
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
+            _server.Default1PasswordConnectActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
             [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
             [],
             [],
@@ -107,7 +258,7 @@ public sealed class Items
             EmptyBody.Instance,
             JsonResponse.Create<FullItem>(),
             GetItemByIdError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -117,24 +268,24 @@ public sealed class Items
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Item1PasswordConnectServerItemsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Item1PasswordConnectItemsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListItemsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns a list of items stored in the specified vault. Results can be filtered by title using the filter query parameter. Each returned item includes basic metadata but not the full item details or field values.
     /// </remarks>
-    public Task<IReadOnlyList<Item1PasswordConnectServerItemsApi>> ListItems(ListItemsRequest request,
+    public Task<IReadOnlyList<Item1PasswordConnectItemsApi>> ListItems(ListItemsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/vaults/{vaultUuid}/items"),
+            _server.Default1PasswordConnectActivityApi("/v1/vaults/{vaultUuid}/items"),
             [new TemplateParam("vaultUuid", request.VaultUuid)],
             [new Param("filter", request.Filter)],
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Item1PasswordConnectServerItemsApi>>(),
+            JsonResponse.Create<IReadOnlyList<Item1PasswordConnectItemsApi>>(),
             ListItemsError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -153,7 +304,7 @@ public sealed class Items
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
+            _server.Default1PasswordConnectActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
             [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
             [],
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
@@ -161,7 +312,7 @@ public sealed class Items
             JsonRequest.Create(request.Body),
             JsonResponse.Create<FullItem>(),
             PatchItemError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -180,7 +331,7 @@ public sealed class Items
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
+            _server.Default1PasswordConnectActivityApi("/v1/vaults/{vaultUuid}/items/{itemUuid}"),
             [new TemplateParam("vaultUuid", request.VaultUuid), new TemplateParam("itemUuid", request.ItemUuid)],
             [],
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
@@ -188,7 +339,7 @@ public sealed class Items
             JsonRequest.Create(request.Body),
             JsonResponse.Create<FullItem>(),
             ReplaceItemError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 }

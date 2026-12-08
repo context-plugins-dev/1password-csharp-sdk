@@ -26,7 +26,8 @@ var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 var options = new Password1ClientOptions
 {
     BearerAuth = "YOUR_BEARER_TOKEN",
-    BearerAuth1PasswordConnectServerActivityApi = "YOUR_BEARER_TOKEN",
+    ConnectToken = "YOUR_BEARER_TOKEN",
+    BearerAuth1PasswordConnectActivityApi = "YOUR_BEARER_TOKEN",
     Oauth2AuthorizationCode = new OAuth2AuthorizationCodeCredentials
     {
         ClientId = "YOUR_CLIENT_ID",
@@ -50,7 +51,8 @@ DI alternative (`services.AddPassword1Client`):
 services.AddPassword1Client(options =>
 {
     options.BearerAuth = "YOUR_BEARER_TOKEN";
-    options.BearerAuth1PasswordConnectServerActivityApi = "YOUR_BEARER_TOKEN";
+    options.ConnectToken = "YOUR_BEARER_TOKEN";
+    options.BearerAuth1PasswordConnectActivityApi = "YOUR_BEARER_TOKEN";
     options.Oauth2AuthorizationCode =
         new OAuth2AuthorizationCodeCredentials
         {
@@ -82,8 +84,10 @@ All `Password1ClientOptions` properties (source: `src/Password1/Password1ClientO
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `BearerAuth` | `string?` |
 | `BearerAuthProvider` | `CredentialProvider<string>?` |
-| `BearerAuth1PasswordConnectServerActivityApi` | `string?` |
-| `BearerAuth1PasswordConnectServerActivityApiProvider` | `CredentialProvider<string>?` |
+| `ConnectToken` | `string?` |
+| `ConnectTokenProvider` | `CredentialProvider<string>?` |
+| `BearerAuth1PasswordConnectActivityApi` | `string?` |
+| `BearerAuth1PasswordConnectActivityApiProvider` | `CredentialProvider<string>?` |
 | `Oauth2AuthorizationCode` | `OAuth2AuthorizationCodeCredentials?` |
 | `Oauth2ClientCredentials` | `OAuth2ClientCredentials?` |
 | `ClientBasicAuth` | `BasicAuthCredentials?` |
@@ -122,7 +126,7 @@ Core error types (`src/Password1/Core/ErrorResponse/`) — public members with t
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 60 typed error classes in `src/Password1/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/Password1/Core/ErrorResponse/ApiError.cs` |
+| `ApiError` — abstract base of the 72 typed error classes in `src/Password1/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/Password1/Core/ErrorResponse/ApiError.cs` |
 | `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/Password1/Core/ErrorResponse/RawError.cs` |
 
 Every accessor over a reference-type payload, on a typed error and on a `OneOf`/`AnyOf` union alike, is `[NotNullWhen(true)] out T?`: read the value inside the `if`, where the compiler has narrowed it; a value-type payload (`long`, `JsonElement`) stays a bare `out`.
@@ -137,7 +141,7 @@ try
         Body = new CreateAccountRequest
         {
             AccountUid = "some example string",
-            AccountType = AccountType.I,
+            AccountType = AccountTypeCreateAccountRequest.I,
             Domain = "some example string",
         },
     });
@@ -161,11 +165,11 @@ catch (ApiException<RawError> ex)
 }
 ```
 
-**No-throw (`…Result`) variants: absent across this SDK** — every operation is throw-only. Of **66 operations**, **60 are Case A (typed)** and **6 are Case B (raw)**.
+**No-throw (`…Result`) variants: absent across this SDK** — every operation is throw-only. Of **78 operations**, **72 are Case A (typed)** and **6 are Case B (raw)**.
 
 ---
 
-## Operations — by controller (20 groups, 66 operations)
+## Operations — by controller (20 groups, 78 operations)
 
 Each links to a sub-page with one row per operation: signature, the request record's required members, query-param wire names (with the serialization style where the spec declares one), return type, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
 
@@ -186,24 +190,24 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | Controller (`client.X`) | Ops | Page |
 | --- | --- | --- |
 | `Accounts` | 4 | [map/operations/Accounts.md](map/operations/Accounts.md) |
-| `Activity` | 1 | [map/operations/Activity.md](map/operations/Activity.md) |
+| `Activity` | 2 | [map/operations/Activity.md](map/operations/Activity.md) |
 | `Applications` | 7 | [map/operations/Applications.md](map/operations/Applications.md) |
 | `AuditEvents` | 1 | [map/operations/AuditEvents.md](map/operations/AuditEvents.md) |
 | `AuditLog` | 1 | [map/operations/AuditLog.md](map/operations/AuditLog.md) |
 | `AuthenticationApi` | 2 | [map/operations/AuthenticationApi.md](map/operations/AuthenticationApi.md) |
 | `Contracts` | 4 | [map/operations/Contracts.md](map/operations/Contracts.md) |
 | `Devices` | 6 | [map/operations/Devices.md](map/operations/Devices.md) |
-| `Files` | 3 | [map/operations/Files.md](map/operations/Files.md) |
+| `Files` | 6 | [map/operations/Files.md](map/operations/Files.md) |
 | `Health` | 2 | [map/operations/Health.md](map/operations/Health.md) |
 | `Introspection` | 1 | [map/operations/Introspection.md](map/operations/Introspection.md) |
 | `ItemUsages` | 1 | [map/operations/ItemUsages.md](map/operations/ItemUsages.md) |
-| `Items` | 6 | [map/operations/Items.md](map/operations/Items.md) |
+| `Items` | 12 | [map/operations/Items.md](map/operations/Items.md) |
 | `Metrics` | 1 | [map/operations/Metrics.md](map/operations/Metrics.md) |
 | `People` | 5 | [map/operations/People.md](map/operations/People.md) |
 | `Scim` | 8 | [map/operations/Scim.md](map/operations/Scim.md) |
 | `SignInAttempts` | 1 | [map/operations/SignInAttempts.md](map/operations/SignInAttempts.md) |
 | `Teams` | 5 | [map/operations/Teams.md](map/operations/Teams.md) |
-| `Vaults` | 2 | [map/operations/Vaults.md](map/operations/Vaults.md) |
+| `Vaults` | 4 | [map/operations/Vaults.md](map/operations/Vaults.md) |
 | `Workflows` | 5 | [map/operations/Workflows.md](map/operations/Workflows.md) |
 
 ---
@@ -214,10 +218,10 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 125 | `src/Password1/Models/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 33 | `src/Password1/Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 60 | `src/Password1/Errors/` |
-| Request records (one per operation that takes input; never serialized) | 58 | `src/Password1/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
+| Records (plain `record` data models) | 139 | `src/Password1/Models/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 37 | `src/Password1/Models/Enums/` |
+| Typed error classes (`: ApiError`, one per Case A operation) | 72 | `src/Password1/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 70 | `src/Password1/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read one variant via `TryGet…(out …)` or branch over all of them with the generated `Match`, which takes one `on{Variant}` handler per variant in declaration order and then `otherwise`, which receives the raw `JsonElement` of a value the SDK could not place: unions are open on read, so an unrecognised discriminator value or a body no variant accepts lands in `TryGetUnknown(out JsonElement)` and re-serializes verbatim; pass handlers by name, and treat an added or moved variant as a breaking change; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
@@ -238,7 +242,9 @@ Namespaces by content type (add `using` accordingly):
 
 **Bearer token.** Set `options.BearerAuth = "<token>"`, or `options.BearerAuthProvider` to a delegate asked on every request. A partnership API bearer token provided by 1Password. Each request must include this token in the Authorization header.
 
-**Bearer token.** Set `options.BearerAuth1PasswordConnectServerActivityApi = "<token>"`, or `options.BearerAuth1PasswordConnectServerActivityApiProvider` to a delegate asked on every request. A Connect server access token generated from 1Password. Each request must include this token in the Authorization header.
+**Bearer token.** Set `options.ConnectToken = "<token>"`, or `options.ConnectTokenProvider` to a delegate asked on every request. A bearer access token obtained via OAuth 2.0.
+
+**Bearer token.** Set `options.BearerAuth1PasswordConnectActivityApi = "<token>"`, or `options.BearerAuth1PasswordConnectActivityApiProvider` to a delegate asked on every request. A Connect server access token generated from 1Password. Each request must include this token in the Authorization header.
 
 **OAuth2 (authorization code).** Set `options.Oauth2AuthorizationCode` with client id, redirect URI and a `PromptForAuthorizationCode` callback; authorization at `https://app.trelica.com/connect/authorize`, tokens from `https://app.trelica.com/connect/token`. OAuth 2.0. Obtain an access token via the Client Credentials or Authorization Code flow, then send it as `Authorization: Bearer <token>`.
 
@@ -261,15 +267,16 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 | --- | --- | --- |
 | `ServerEnvironment.Production` *(default)* | `production` | 1Password Partnership API server. |
 
-**5 server groups.** Base-URL templates and override points (`options.Server.…`):
+**6 server groups.** Base-URL templates and override points (`options.Server.…`):
 
 | Group | `Production` base URL | Override point |
 | --- | --- | --- |
 | `Default` | `https://billing.b5test.eu/api/v1` | `options.Server.Default.Production.BaseUrl` |
-| `Default1PasswordConnectServerActivityApi` | `http://localhost:8080` | `options.Server.Default1PasswordConnectServerActivityApi.Production.BaseUrl` |
+| `Default1PasswordConnectActivityApi` | `http://localhost:8080/v1` | `options.Server.Default1PasswordConnectActivityApi.Production.BaseUrl` |
 | `DefaultSaaSManagerApplicationsApi` | `https://app.trelica.com` | `options.Server.DefaultSaaSManagerApplicationsApi.Production.BaseUrl` |
 | `Secondary` | `https://eu.trelica.com` | `options.Server.Secondary.Production.BaseUrl` |
 | `Default1PasswordEventsAuditEventsApi` | `https://events.1password.com` | `options.Server.Default1PasswordEventsAuditEventsApi.Production.BaseUrl` |
+| `Secondary1PasswordConnectHealthApi` | `http://localhost:8080` | `options.Server.Secondary1PasswordConnectHealthApi.Production.BaseUrl` |
 
 Retry/resilience is configurable via `options.Retry` (`RetryOptions`) and `options.Timeout`, the per-attempt timeout.
 

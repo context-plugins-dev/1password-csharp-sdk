@@ -4,9 +4,6 @@ using Password1.Core.Enum;
 
 namespace Password1.Models.Enums;
 
-/// <summary>
-/// The type of action performed on the item.
-/// </summary>
 [JsonConverter(typeof(StringEnumConverter<ActionEnum>))]
 public sealed class ActionEnum : OpenStringEnum<ActionEnum>
 {
@@ -14,44 +11,34 @@ public sealed class ActionEnum : OpenStringEnum<ActionEnum>
     {
     }
 
-    public static readonly ActionEnum Fill = new("fill");
+    public static readonly ActionEnum Read = new("READ");
 
-    public static readonly ActionEnum Copy = new("copy");
+    public static readonly ActionEnum Create = new("CREATE");
 
-    public static readonly ActionEnum Reveal = new("reveal");
+    public static readonly ActionEnum Update = new("UPDATE");
 
-    public static readonly ActionEnum SsoFill = new("sso-fill");
+    public static readonly ActionEnum Delete = new("DELETE");
 
-    public static readonly ActionEnum SecureCopy = new("secure-copy");
-
-    public TResult Match<TResult>(Func<TResult> onFill,
-        Func<TResult> onCopy,
-        Func<TResult> onReveal,
-        Func<TResult> onSsoFill,
-        Func<TResult> onSecureCopy,
+    public TResult Match<TResult>(Func<TResult> onRead,
+        Func<TResult> onCreate,
+        Func<TResult> onUpdate,
+        Func<TResult> onDelete,
         Func<string, TResult> otherwise) =>
         this switch
         {
-            _ when this == Fill => onFill(),
-            _ when this == Copy => onCopy(),
-            _ when this == Reveal => onReveal(),
-            _ when this == SsoFill => onSsoFill(),
-            _ when this == SecureCopy => onSecureCopy(),
+            _ when this == Read => onRead(),
+            _ when this == Create => onCreate(),
+            _ when this == Update => onUpdate(),
+            _ when this == Delete => onDelete(),
             _ => otherwise(Value)
         };
 
-    public void Match(Action onFill,
-        Action onCopy,
-        Action onReveal,
-        Action onSsoFill,
-        Action onSecureCopy,
-        Action<string> otherwise)
+    public void Match(Action onRead, Action onCreate, Action onUpdate, Action onDelete, Action<string> otherwise)
     {
-        if (this == Fill) onFill();
-        else if (this == Copy) onCopy();
-        else if (this == Reveal) onReveal();
-        else if (this == SsoFill) onSsoFill();
-        else if (this == SecureCopy) onSecureCopy();
+        if (this == Read) onRead();
+        else if (this == Create) onCreate();
+        else if (this == Update) onUpdate();
+        else if (this == Delete) onDelete();
         else otherwise(Value);
     }
 }

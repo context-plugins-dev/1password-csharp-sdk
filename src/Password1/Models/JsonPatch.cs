@@ -13,7 +13,7 @@ public record JsonPatch
     /// The operation to perform.
     /// </summary>
     [JsonPropertyName("op")]
-    public required Op Op
+    public required OpJsonPatch Op
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

@@ -4,9 +4,6 @@ using Password1.Core.Enum;
 
 namespace Password1.Models.Enums;
 
-/// <summary>
-/// The category of the item.
-/// </summary>
 [JsonConverter(typeof(StringEnumConverter<Category>))]
 public sealed class Category : OpenStringEnum<Category>
 {

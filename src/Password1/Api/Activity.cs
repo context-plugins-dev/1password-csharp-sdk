@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Password1.Core;
+using Password1.Core.Authentication;
 using Password1.Core.Exceptions;
 using Password1.Core.Models;
 using Password1.Core.Request;
@@ -30,6 +31,30 @@ public sealed class Activity
     }
 
     /// <summary>
+    /// Retrieve a list of API Requests that have been made
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ApiRequestModel"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GetApiActivityError"/> when the server returns an error response.</exception>
+    public Task<IReadOnlyList<ApiRequestModel>> GetApiActivity(GetApiActivityRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default1PasswordConnectActivityApi("/activity"),
+            [],
+            [new Param("limit", request.Limit), new Param("offset", request.Offset)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<ApiRequestModel>>(),
+            GetApiActivityError.Response,
+            _auth.ConnectToken,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// 1Password List API Activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -44,7 +69,7 @@ public sealed class Activity
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
-            _server.Default1PasswordConnectServerActivityApi("/v1/activity"),
+            _server.Default1PasswordConnectActivityApi("/v1/activity"),
             [],
             [new Param("limit", request.Limit), new Param("offset", request.Offset)],
             [],
@@ -52,7 +77,7 @@ public sealed class Activity
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<ApiRequestModel>>(),
             ListActivityError.Response,
-            _auth.BearerAuth1PasswordConnectServerActivityApi,
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 }

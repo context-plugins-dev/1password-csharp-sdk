@@ -1,76 +1,61 @@
+using System;
 using System.Text.Json.Serialization;
 using Password1.Core.Models;
 using Password1.Models.Enums;
 
 namespace Password1.Models;
 
-/// <summary>
-/// Represents a field within an item that stores a value such as a username, password, or other data.
-/// </summary>
 public record Field
 {
-    /// <summary>
-    /// The unique identifier for the field.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    /// <summary>
-    /// A reference to a section within an item.
-    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("section")]
-    public SectionRef? Section { get; init; }
+    public SectionField? Section { get; init; }
 
-    /// <summary>
-    /// The type of the field.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]
-    public TypeEnum? Type { get; init; }
+    public Type1PasswordConnectItemsApi Type { get; init; } = Type1PasswordConnectItemsApi.String;
 
     /// <summary>
-    /// The purpose of the field, indicating its role within the item.
+    /// Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("purpose")]
     public Purpose? Purpose { get; init; }
 
-    /// <summary>
-    /// The human-readable label for the field.
-    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("label")]
     public string? Label { get; init; }
 
-    /// <summary>
-    /// The value stored in the field.
-    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("value")]
     public string? Value { get; init; }
 
     /// <summary>
-    /// Whether the field value should be auto-generated.
+    /// If value is not present then a new value should be generated for this field
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("generate")]
-    public bool? Generate { get; init; }
+    public bool? Generate { get; init; } = false;
 
     /// <summary>
-    /// The entropy (strength) of the generated value.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("entropy")]
-    public double? Entropy { get; init; }
-
-    /// <summary>
-    /// Configuration for generating a random value for a field, such as password length and character types.
+    /// The recipe is used in conjunction with the "generate" property to set the character set used to generate a new secure value
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("recipe")]
     public GeneratorRecipe? Recipe { get; init; }
+
+    /// <summary>
+    /// For fields with a purpose of <c>PASSWORD</c> this is the entropy of the value
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("entropy")]
+    public double? Entropy { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
